@@ -1,0 +1,129 @@
+name: add_source_repository_dates
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+
+jobs:
+  add_dates:
+    if: github.head_ref == 'agent/consolidate-3d-model-repositories' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: checkout_migration_branch
+        uses: actions/checkout@v4
+        with:
+          ref: agent/consolidate-3d-model-repositories
+          fetch-depth: 0
+
+      - name: add_source_dates_to_readmes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 <<'PY'
+          from __future__ import annotations
+
+          import datetime as dt
+          import json
+          import os
+          import pathlib
+          import re
+          import urllib.request
+
+          root = pathlib.Path.cwd()
+          manifest_path = root / "migration_manifest.json"
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          token = os.environ["GH_TOKEN"]
+
+          marker_start = "<!-- source_repository_metadata:start -->"
+          marker_end = "<!-- source_repository_metadata:end -->"
+          marker_pattern = re.compile(
+              re.escape(marker_start) + r".*?" + re.escape(marker_end),
+              flags=re.DOTALL,
+          )
+
+          def repository_metadata(repository: str) -> dict[str, object]:
+              request = urllib.request.Request(
+                  f"https://api.github.com/repos/{repository}",
+                  headers={
+                      "Accept": "application/vnd.github+json",
+                      "Authorization": f"Bearer {token}",
+                      "User-Agent": "3D-Model-Dump-source-date-update",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                  },
+              )
+              with urllib.request.urlopen(request, timeout=60) as response:
+                  return json.loads(response.read().decode("utf-8"))
+
+          changed_readmes = 0
+          created_readmes = 0
+
+          for item in manifest["moved_repositories"]:
+              repository = str(item["repository"])
+              destination = root / str(item["destination"])
+              readme_path = destination / "README.md"
+              metadata = repository_metadata(repository)
+              created_at = str(metadata["created_at"])
+              created_date = dt.datetime.fromisoformat(created_at.replace("Z", "+00:00")).date().isoformat()
+              source_url = str(metadata["html_url"])
+
+              block = "\n".join([
+                  marker_start,
+                  "## original repository",
+                  "",
+                  f"- repository: [`{repository}`]({source_url})",
+                  f"- original creation date: `{created_date}`",
+                  marker_end,
+              ])
+
+              if readme_path.exists():
+                  original = readme_path.read_text(encoding="utf-8", errors="replace").rstrip()
+                  if marker_pattern.search(original):
+                      updated = marker_pattern.sub(block, original).rstrip() + "\n"
+                  elif original:
+                      updated = original + "\n\n---\n\n" + block + "\n"
+                  else:
+                      updated = f"# {destination.name}\n\n{block}\n"
+              else:
+                  updated = f"# {destination.name}\n\n{block}\n"
+                  created_readmes += 1
+
+              previous = readme_path.read_text(encoding="utf-8", errors="replace") if readme_path.exists() else None
+              if previous != updated:
+                  readme_path.write_text(updated, encoding="utf-8")
+                  changed_readmes += 1
+
+              item["source_created_at"] = created_at
+              item["source_created_date"] = created_date
+
+          manifest["migration_version"] = 3
+          manifest["readme_source_metadata"] = {
+              "repository_field": "source repository URL",
+              "date_field": "original GitHub repository creation date in UTC",
+              "updated_readme_count": changed_readmes,
+              "created_readme_count": created_readmes,
+          }
+          manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+          workflow_path = root / ".github/workflows/add_source_repository_dates.yml"
+          workflow_path.unlink()
+          try:
+              workflow_path.parent.rmdir()
+              workflow_path.parent.parent.rmdir()
+          except OSError:
+              pass
+
+          print(f"Updated {changed_readmes} README files; created {created_readmes} missing README files.")
+          PY
+
+      - name: commit_readme_dates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "add original repository dates to model readmes"
+          git push origin HEAD:agent/consolidate-3d-model-repositories
