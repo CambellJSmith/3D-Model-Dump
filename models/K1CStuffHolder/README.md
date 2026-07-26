@@ -16,3 +16,12 @@ Please enjoy and let me know if you like it. You are welcome to use this item fo
 My logo is cut into the bottom out of sight. Any printer capable of the most trivial of bridging will have no issue with this.
 
 I designed this to be printed ont eh Creality K1C with an 0.2mm nozzle. I have not tested with alternate sizes. May require editing.
+
+---
+
+<!-- source_repository_metadata:start -->
+## original repository
+
+- repository: [`CambellJSmith/K1CStuffHolder`](https://github.com/CambellJSmith/K1CStuffHolder)
+- original creation date: `2025-06-05`
+<!-- source_repository_metadata:end -->

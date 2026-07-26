@@ -9,3 +9,12 @@ The different coloured counters are for different players and I suggest using th
 I like to print the Connectors file in a different colour to either team just because it feels right but as always, that's your preference.
 
 The GCODE files were exported for 0.4mm nozzle CrealityK1C with a 220*220 bed. The Blend file and the STLs allow for you to change the size and slicing however you want to.
+
+---
+
+<!-- source_repository_metadata:start -->
+## original repository
+
+- repository: [`CambellJSmith/Checkers`](https://github.com/CambellJSmith/Checkers)
+- original creation date: `2025-06-13`
+<!-- source_repository_metadata:end -->
