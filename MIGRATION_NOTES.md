@@ -1,13 +1,14 @@
 # 3D model repository consolidation
 
-Generated: `2026-07-26T18:29:19+00:00`
+Generated: `2026-07-26T18:36:02+00:00`
 
 Each qualifying source repository was copied into `models/<repository-name>/`.
 The source repositories were not modified, archived, or deleted.
 `deletion_candidates.txt` is the authoritative repository list for any later deletion request.
 `migration_manifest.json` records the exact source commit and copied file list for every moved repository.
+Numbered Blender backup files such as `.blend2` and `.blend11` are treated as model source files.
 
-## Moved repositories (73)
+## Moved repositories (76)
 
 | Source repository | Destination | Source commit | Files | Size |
 |---|---|---:|---:|---:|
@@ -37,10 +38,12 @@ The source repositories were not modified, archived, or deleted.
 | `CambellJSmith/FatherDay` | `models/FatherDay` | `49873c79be05` | 6 | 2408503 bytes |
 | `CambellJSmith/Femur` | `models/Femur` | `03e3c5bad307` | 4 | 12733573 bytes |
 | `CambellJSmith/FlumpVase` | `models/FlumpVase` | `afc2f7ce3609` | 6 | 1202421 bytes |
+| `CambellJSmith/Foobooloo` | `models/Foobooloo` | `57ad2f2b362a` | 8 | 10997835 bytes |
 | `CambellJSmith/Fox` | `models/Fox` | `f17139e1677f` | 6 | 57009315 bytes |
 | `CambellJSmith/GemBand` | `models/GemBand` | `058abec835d2` | 6 | 835228 bytes |
 | `CambellJSmith/Ghostie` | `models/Ghostie` | `301a60094927` | 6 | 2433878 bytes |
 | `CambellJSmith/GlueHolder` | `models/GlueHolder` | `eb3fd0d62dd4` | 6 | 1998344 bytes |
+| `CambellJSmith/GoblinHelmet` | `models/GoblinHelmet` | `ba544cc0776a` | 7 | 4241837 bytes |
 | `CambellJSmith/GreatBall` | `models/GreatBall` | `19aacd9612df` | 6 | 1494446 bytes |
 | `CambellJSmith/GreenLanternRingUpgrade` | `models/GreenLanternRingUpgrade` | `d31bafd0a64d` | 4 | 516071 bytes |
 | `CambellJSmith/HeavyBall` | `models/HeavyBall` | `c65d24ff3e22` | 6 | 2702348 bytes |
@@ -67,6 +70,7 @@ The source repositories were not modified, archived, or deleted.
 | `CambellJSmith/QRickRoll` | `models/QRickRoll` | `ab81a431d212` | 6 | 1149342 bytes |
 | `CambellJSmith/QuickBall` | `models/QuickBall` | `80b1e1fb118f` | 6 | 1566373 bytes |
 | `CambellJSmith/RockMonster` | `models/RockMonster` | `e0ea05f97162` | 6 | 20523709 bytes |
+| `CambellJSmith/ScifiGun` | `models/ScifiGun` | `23d74efa4409` | 11 | 27396036 bytes |
 | `CambellJSmith/SegmentedDemonMask` | `models/SegmentedDemonMask` | `f339c84f0074` | 6 | 22506703 bytes |
 | `CambellJSmith/SharpMask` | `models/SharpMask` | `4be07506ade0` | 11 | 37889283 bytes |
 | `CambellJSmith/Shrekaducks` | `models/Shrekaducks` | `937268c15d61` | 6 | 78739113 bytes |
@@ -85,7 +89,7 @@ The source repositories were not modified, archived, or deleted.
 | `CambellJSmith/Wolverine` | `models/Wolverine` | `d2e5dccc36a1` | 8 | 23906293 bytes |
 | `CambellJSmith/Yamahooma` | `models/Yamahooma` | `12705413ddff` | 6 | 18099578 bytes |
 
-## Skipped repositories (25)
+## Skipped repositories (22)
 
 | Repository | Reason |
 |---|---|
@@ -99,8 +103,6 @@ The source repositories were not modified, archived, or deleted.
 | `CambellJSmith/Feesh` | contains no recognized 3D model or 3D-print files |
 | `CambellJSmith/FishTank` | contains no recognized 3D model or 3D-print files |
 | `CambellJSmith/Flickshift` | contains no recognized 3D model or 3D-print files |
-| `CambellJSmith/Foobooloo` | contains non-model project files: Untitled.blend11 |
-| `CambellJSmith/GoblinHelmet` | contains non-model project files: Helmet.blend11 |
 | `CambellJSmith/Mozonk` | private Unity project containing engine/project files; not model-only |
 | `CambellJSmith/OddityBox` | private Godot/game project containing code and engine files; not model-only |
 | `CambellJSmith/PipeSlugs` | contains no recognized 3D model or 3D-print files |
@@ -109,7 +111,6 @@ The source repositories were not modified, archived, or deleted.
 | `CambellJSmith/Pokemon-Hatchery` | contains no recognized 3D model or 3D-print files |
 | `CambellJSmith/PokemonMMOShinyDetector` | contains no recognized 3D model or 3D-print files |
 | `CambellJSmith/Sanic` | contains no recognized 3D model or 3D-print files |
-| `CambellJSmith/ScifiGun` | contains non-model project files: Untitled.blend2 |
 | `CambellJSmith/Swing` | contains no recognized 3D model or 3D-print files |
 | `CambellJSmith/TankTrip` | contains no recognized 3D model or 3D-print files |
 | `CambellJSmith/The-Harvest` | private repository with no model content |

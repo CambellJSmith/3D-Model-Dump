@@ -1,13 +1,13 @@
 {
-  "migration_version": 1,
-  "generated_at": "2026-07-26T18:29:19+00:00",
+  "migration_version": 2,
+  "generated_at": "2026-07-26T18:36:02+00:00",
   "destination_repository": "CambellJSmith/3D-Model-Dump",
   "classification": {
-    "required": "at least one recognized 3D model or 3D-print file",
+    "required": "at least one recognized 3D model or 3D-print file, including numbered Blender backup files",
     "allowed_other_files": "documentation, licences, previews, textures, material files, and archives",
     "excluded": "repositories containing code, game-engine projects, websites, applications, or unrelated files"
   },
-  "moved_repository_count": 73,
+  "moved_repository_count": 76,
   "moved_repositories": [
     {
       "repository": "CambellJSmith/Adipose",
@@ -484,6 +484,26 @@
       ]
     },
     {
+      "repository": "CambellJSmith/Foobooloo",
+      "source_url": "https://github.com/CambellJSmith/Foobooloo",
+      "source_default_branch": "main",
+      "source_head_sha": "57ad2f2b362a9111a9e92880224ce7f8a5209ca9",
+      "destination": "models/Foobooloo",
+      "tracked_file_count": 8,
+      "model_file_count": 5,
+      "total_bytes": 10997835,
+      "files": [
+        ".gitattributes",
+        "Assembly.3mf",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend",
+        "Untitled.blend1",
+        "Untitled.blend11",
+        "Untitled.stl"
+      ]
+    },
+    {
       "repository": "CambellJSmith/Fox",
       "source_url": "https://github.com/CambellJSmith/Fox",
       "source_default_branch": "main",
@@ -553,6 +573,25 @@
         "Untitled.3mf",
         "Untitled.blend",
         "Untitled.stl"
+      ]
+    },
+    {
+      "repository": "CambellJSmith/GoblinHelmet",
+      "source_url": "https://github.com/CambellJSmith/GoblinHelmet",
+      "source_default_branch": "main",
+      "source_head_sha": "ba544cc0776a7b136fd094e13066cdeb982625ad",
+      "destination": "models/GoblinHelmet",
+      "tracked_file_count": 7,
+      "model_file_count": 4,
+      "total_bytes": 4241837,
+      "files": [
+        ".gitattributes",
+        "Helmet.3mf",
+        "Helmet.blend1",
+        "Helmet.blend11",
+        "Helmet.stl",
+        "LICENSE",
+        "README.md"
       ]
     },
     {
@@ -1039,6 +1078,29 @@
       ]
     },
     {
+      "repository": "CambellJSmith/ScifiGun",
+      "source_url": "https://github.com/CambellJSmith/ScifiGun",
+      "source_default_branch": "main",
+      "source_head_sha": "23d74efa4409746487c16fb4b08e5ca77d483787",
+      "destination": "models/ScifiGun",
+      "tracked_file_count": 11,
+      "model_file_count": 8,
+      "total_bytes": 27396036,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend",
+        "Untitled.blend1",
+        "Untitled.blend2",
+        "all.stl",
+        "colour.stl",
+        "grip.stl",
+        "gunbody.3mf",
+        "gunbody.stl"
+      ]
+    },
+    {
       "repository": "CambellJSmith/SegmentedDemonMask",
       "source_url": "https://github.com/CambellJSmith/SegmentedDemonMask",
       "source_default_branch": "main",
@@ -1359,7 +1421,7 @@
       ]
     }
   ],
-  "skipped_repository_count": 25,
+  "skipped_repository_count": 22,
   "skipped_repositories": [
     {
       "repository": "CambellJSmith/3D-Model-Dump",
@@ -1411,16 +1473,6 @@
       "tracked_file_count": 7
     },
     {
-      "repository": "CambellJSmith/Foobooloo",
-      "reason": "contains non-model project files: Untitled.blend11",
-      "tracked_file_count": 8
-    },
-    {
-      "repository": "CambellJSmith/GoblinHelmet",
-      "reason": "contains non-model project files: Helmet.blend11",
-      "tracked_file_count": 7
-    },
-    {
       "repository": "CambellJSmith/Mozonk",
       "reason": "private Unity project containing engine/project files; not model-only"
     },
@@ -1457,11 +1509,6 @@
       "repository": "CambellJSmith/Sanic",
       "reason": "contains no recognized 3D model or 3D-print files",
       "tracked_file_count": 100
-    },
-    {
-      "repository": "CambellJSmith/ScifiGun",
-      "reason": "contains non-model project files: Untitled.blend2",
-      "tracked_file_count": 11
     },
     {
       "repository": "CambellJSmith/Swing",
