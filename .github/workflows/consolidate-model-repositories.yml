@@ -1,9 +1,9 @@
 name: consolidate_model_repositories
 
 on:
-  push:
+  pull_request:
     branches:
-      - agent/consolidate-3d-model-repositories
+      - main
   workflow_dispatch:
 
 permissions:
@@ -345,10 +345,14 @@ jobs:
 
           (root / "MIGRATION_NOTES.md").write_text("\n".join(notes), encoding="utf-8")
 
-          workflow_file = root / ".github" / "workflows" / "consolidate-model-repositories.yml"
-          if workflow_file.exists():
-              workflow_file.unlink()
-          workflows_directory = workflow_file.parent
+          for temporary_path in [
+              root / ".migration-trigger",
+              root / ".github" / "workflows" / "consolidate-model-repositories.yml"
+          ]:
+              if temporary_path.exists():
+                  temporary_path.unlink()
+
+          workflows_directory = root / ".github" / "workflows"
           if workflows_directory.exists() and not any(workflows_directory.iterdir()):
               workflows_directory.rmdir()
           github_directory = root / ".github"
