@@ -1,0 +1,1691 @@
+{
+  "migration_version": 3,
+  "generated_at": "2026-07-26T18:36:02+00:00",
+  "destination_repository": "CambellJSmith/3D-Model-Dump",
+  "classification": {
+    "required": "at least one recognized 3D model or 3D-print file, including numbered Blender backup files",
+    "allowed_other_files": "documentation, licences, previews, textures, material files, and archives",
+    "excluded": "repositories containing code, game-engine projects, websites, applications, or unrelated files"
+  },
+  "moved_repository_count": 76,
+  "moved_repositories": [
+    {
+      "repository": "CambellJSmith/Adipose",
+      "source_url": "https://github.com/CambellJSmith/Adipose",
+      "source_default_branch": "main",
+      "source_head_sha": "478ad1e0166bb46df5fcbb88a690bce4866ddc48",
+      "destination": "models/Adipose",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 5523936,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-08-02T11:09:04Z",
+      "source_created_date": "2025-08-02"
+    },
+    {
+      "repository": "CambellJSmith/AlienHead",
+      "source_url": "https://github.com/CambellJSmith/AlienHead",
+      "source_default_branch": "main",
+      "source_head_sha": "8a07f8d55810cea037bcc9bf9d6b539926d89007",
+      "destination": "models/AlienHead",
+      "tracked_file_count": 7,
+      "model_file_count": 2,
+      "total_bytes": 138536,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.stl",
+        "Untitled.stl.cxprj.3mf",
+        "alien-1087470044.png",
+        "path1.svg"
+      ],
+      "source_created_at": "2025-06-06T04:12:25Z",
+      "source_created_date": "2025-06-06"
+    },
+    {
+      "repository": "CambellJSmith/Amulet",
+      "source_url": "https://github.com/CambellJSmith/Amulet",
+      "source_default_branch": "main",
+      "source_head_sha": "d3dee684399154a05d5129a73081f1df6b232d7f",
+      "destination": "models/Amulet",
+      "tracked_file_count": 8,
+      "model_file_count": 4,
+      "total_bytes": 5130317,
+      "files": [
+        ".gitattributes",
+        "43c5df81-45cc-495b-a266-5529fc3a0ba4.png",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.blend1",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-09-15T22:17:43Z",
+      "source_created_date": "2025-09-15"
+    },
+    {
+      "repository": "CambellJSmith/BabyPlanter",
+      "source_url": "https://github.com/CambellJSmith/BabyPlanter",
+      "source_default_branch": "main",
+      "source_head_sha": "6e3abe284484e956dc31971477e224afb555ca22",
+      "destination": "models/BabyPlanter",
+      "tracked_file_count": 5,
+      "model_file_count": 2,
+      "total_bytes": 5856646,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-06-26T22:23:08Z",
+      "source_created_date": "2025-06-26"
+    },
+    {
+      "repository": "CambellJSmith/Bat",
+      "source_url": "https://github.com/CambellJSmith/Bat",
+      "source_default_branch": "main",
+      "source_head_sha": "966f40248a37a129bf3dba2599472d85f7908bad",
+      "destination": "models/Bat",
+      "tracked_file_count": 7,
+      "model_file_count": 4,
+      "total_bytes": 124952616,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.blend1",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-09-07T12:56:08Z",
+      "source_created_date": "2025-09-07"
+    },
+    {
+      "repository": "CambellJSmith/Batarang",
+      "source_url": "https://github.com/CambellJSmith/Batarang",
+      "source_default_branch": "main",
+      "source_head_sha": "5c50d6033a7c1d4301fd8b8f93e0a8fd3ca4421a",
+      "destination": "models/Batarang",
+      "tracked_file_count": 3,
+      "model_file_count": 1,
+      "total_bytes": 1329239,
+      "files": [
+        "Batarang.stl",
+        "LICENSE",
+        "README.md"
+      ],
+      "source_created_at": "2025-06-05T12:46:45Z",
+      "source_created_date": "2025-06-05"
+    },
+    {
+      "repository": "CambellJSmith/BatmanMask",
+      "source_url": "https://github.com/CambellJSmith/BatmanMask",
+      "source_default_branch": "main",
+      "source_head_sha": "ef750fec37743c2f4b36f38234fc7d8d0d8d1397",
+      "destination": "models/BatmanMask",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 1821646,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend",
+        "Untitled.stl",
+        "base.3mf"
+      ],
+      "source_created_at": "2025-07-04T00:13:27Z",
+      "source_created_date": "2025-07-04"
+    },
+    {
+      "repository": "CambellJSmith/BatSignal",
+      "source_url": "https://github.com/CambellJSmith/BatSignal",
+      "source_default_branch": "main",
+      "source_head_sha": "22951732b8168296e38b5beeacb85f85e3ff77f8",
+      "destination": "models/BatSignal",
+      "tracked_file_count": 5,
+      "model_file_count": 3,
+      "total_bytes": 3325850,
+      "files": [
+        ".gitattributes",
+        "BatSignal.3mf",
+        "LICENSE",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-07-28T03:37:50Z",
+      "source_created_date": "2025-07-28"
+    },
+    {
+      "repository": "CambellJSmith/BeeBoxAdaptor",
+      "source_url": "https://github.com/CambellJSmith/BeeBoxAdaptor",
+      "source_default_branch": "main",
+      "source_head_sha": "b6afefd1f061e7b7640d89319882d37cf7a25ad4",
+      "destination": "models/BeeBoxAdaptor",
+      "tracked_file_count": 8,
+      "model_file_count": 5,
+      "total_bytes": 209221,
+      "files": [
+        ".gitattributes",
+        "1Rack.stl",
+        "2Rack.3mf",
+        "2Rack.stl",
+        "3Rack.stl",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend"
+      ],
+      "source_created_at": "2025-08-10T08:56:24Z",
+      "source_created_date": "2025-08-10"
+    },
+    {
+      "repository": "CambellJSmith/BeeFrameHanger",
+      "source_url": "https://github.com/CambellJSmith/BeeFrameHanger",
+      "source_default_branch": "main",
+      "source_head_sha": "7382fc87c686bd35e07b775e612df4a2663efc33",
+      "destination": "models/BeeFrameHanger",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 548773,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-09-02T18:20:27Z",
+      "source_created_date": "2025-09-02"
+    },
+    {
+      "repository": "CambellJSmith/BeeMould",
+      "source_url": "https://github.com/CambellJSmith/BeeMould",
+      "source_default_branch": "main",
+      "source_head_sha": "7620939f125e532f69ad394204362edbd6934f70",
+      "destination": "models/BeeMould",
+      "tracked_file_count": 7,
+      "model_file_count": 4,
+      "total_bytes": 2958033,
+      "files": [
+        ".gitattributes",
+        "BeeBase.blend",
+        "BeeMould.3mf",
+        "BeeMould.blend",
+        "BeeMould.stl",
+        "LICENSE",
+        "README.md"
+      ],
+      "source_created_at": "2025-06-06T03:09:13Z",
+      "source_created_date": "2025-06-06"
+    },
+    {
+      "repository": "CambellJSmith/BeeStand",
+      "source_url": "https://github.com/CambellJSmith/BeeStand",
+      "source_default_branch": "main",
+      "source_head_sha": "ba0ce956502c3ed7785a27d495a998c728f595a7",
+      "destination": "models/BeeStand",
+      "tracked_file_count": 4,
+      "model_file_count": 2,
+      "total_bytes": 2176711,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-06-06T04:13:00Z",
+      "source_created_date": "2025-06-06"
+    },
+    {
+      "repository": "CambellJSmith/BobWoman",
+      "source_url": "https://github.com/CambellJSmith/BobWoman",
+      "source_default_branch": "main",
+      "source_head_sha": "e089a7e4a022ab21c86b3a3a846d3cd849eaac71",
+      "destination": "models/BobWoman",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 19129623,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-08-02T11:39:46Z",
+      "source_created_date": "2025-08-02"
+    },
+    {
+      "repository": "CambellJSmith/Boobooboo",
+      "source_url": "https://github.com/CambellJSmith/Boobooboo",
+      "source_default_branch": "main",
+      "source_head_sha": "ccc5c81589c4b275c6a37084b7a3a88688d3862e",
+      "destination": "models/Boobooboo",
+      "tracked_file_count": 7,
+      "model_file_count": 4,
+      "total_bytes": 7784717,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend",
+        "Untitled.blend1",
+        "Untitled.stl",
+        "Untitled.stl.nanodlp-repaired.3mf"
+      ],
+      "source_created_at": "2025-07-22T17:09:32Z",
+      "source_created_date": "2025-07-22"
+    },
+    {
+      "repository": "CambellJSmith/Bottle-Opener",
+      "source_url": "https://github.com/CambellJSmith/Bottle-Opener",
+      "source_default_branch": "main",
+      "source_head_sha": "7e6753031b4ef5d621732a775e2e4f2c28a16347",
+      "destination": "models/Bottle-Opener",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 2514959,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.obj"
+      ],
+      "source_created_at": "2025-08-16T17:29:19Z",
+      "source_created_date": "2025-08-16"
+    },
+    {
+      "repository": "CambellJSmith/Bowl",
+      "source_url": "https://github.com/CambellJSmith/Bowl",
+      "source_default_branch": "main",
+      "source_head_sha": "49e725a1d58f762bc8ea614be68757b8185d846f",
+      "destination": "models/Bowl",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 1216333,
+      "files": [
+        ".gitattributes",
+        "Bowl.3mf",
+        "Bowl.blend",
+        "Bowl.stl",
+        "LICENSE",
+        "README.md"
+      ],
+      "source_created_at": "2025-08-22T21:40:59Z",
+      "source_created_date": "2025-08-22"
+    },
+    {
+      "repository": "CambellJSmith/BrainSlug",
+      "source_url": "https://github.com/CambellJSmith/BrainSlug",
+      "source_default_branch": "main",
+      "source_head_sha": "6e76c298c84ab1bb505ed1962511b4f37fe139ec",
+      "destination": "models/BrainSlug",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 4435659,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-07-30T12:00:32Z",
+      "source_created_date": "2025-07-30"
+    },
+    {
+      "repository": "CambellJSmith/CambellSmithLogo",
+      "source_url": "https://github.com/CambellJSmith/CambellSmithLogo",
+      "source_default_branch": "main",
+      "source_head_sha": "448be6c58d5dd41a9f7a04aef009a804142f675a",
+      "destination": "models/CambellSmithLogo",
+      "tracked_file_count": 4,
+      "model_file_count": 1,
+      "total_bytes": 1975079,
+      "files": [
+        "0000-0082.mp4",
+        "CambellSmithLogoTemplate.blend",
+        "vlcsnap-2023-05-18-22h20m24s915.png",
+        "wide0000-0082.mp4"
+      ],
+      "source_created_at": "2023-05-18T21:35:58Z",
+      "source_created_date": "2023-05-18"
+    },
+    {
+      "repository": "CambellJSmith/Checkers",
+      "source_url": "https://github.com/CambellJSmith/Checkers",
+      "source_default_branch": "main",
+      "source_head_sha": "cc4271e815232850c1b3f47f5b8ae90176be54f1",
+      "destination": "models/Checkers",
+      "tracked_file_count": 12,
+      "model_file_count": 9,
+      "total_bytes": 22230814,
+      "files": [
+        ".gitattributes",
+        "Checker&PlateHalf.3mf",
+        "Checker&PlateHalf.gcode",
+        "Checker.stl",
+        "Checkers.blend",
+        "Connector.stl",
+        "Connectors.3mf",
+        "Connectors.gcode",
+        "LICENSE",
+        "Plate.stl",
+        "README.md",
+        "d.gcode"
+      ],
+      "source_created_at": "2025-06-13T00:10:17Z",
+      "source_created_date": "2025-06-13"
+    },
+    {
+      "repository": "CambellJSmith/CoasterBurger",
+      "source_url": "https://github.com/CambellJSmith/CoasterBurger",
+      "source_default_branch": "main",
+      "source_head_sha": "4b7e933ea843bc5d731c4c9bd28a5b90fe67ace0",
+      "destination": "models/CoasterBurger",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 1521759,
+      "files": [
+        ".gitattributes",
+        "CoasterBurger.3mf",
+        "CoasterBurger.blend",
+        "CoasterBurger.stl",
+        "LICENSE",
+        "README.md"
+      ],
+      "source_created_at": "2025-08-23T19:07:38Z",
+      "source_created_date": "2025-08-23"
+    },
+    {
+      "repository": "CambellJSmith/CressBoat",
+      "source_url": "https://github.com/CambellJSmith/CressBoat",
+      "source_default_branch": "main",
+      "source_head_sha": "f6d35a262af0de90d5414d9fcd2e6b9f6a36da93",
+      "destination": "models/CressBoat",
+      "tracked_file_count": 7,
+      "model_file_count": 4,
+      "total_bytes": 11714646,
+      "files": [
+        ".gitattributes",
+        "CressBoat.3mf",
+        "CressBoat.blend",
+        "CressBoat.blend1",
+        "CressBoat.stl",
+        "LICENSE",
+        "README.md"
+      ],
+      "source_created_at": "2025-06-07T23:46:02Z",
+      "source_created_date": "2025-06-07"
+    },
+    {
+      "repository": "CambellJSmith/Crystal",
+      "source_url": "https://github.com/CambellJSmith/Crystal",
+      "source_default_branch": "main",
+      "source_head_sha": "dc85b0f2b6998459f3f64ab4988a3f60293c575d",
+      "destination": "models/Crystal",
+      "tracked_file_count": 7,
+      "model_file_count": 5,
+      "total_bytes": 86979176,
+      "files": [
+        ".gitattributes",
+        "Assembly.3mf",
+        "LICENSE",
+        "Untitled.blend",
+        "Untitled.blend1",
+        "Untitled.stl",
+        "base.stl"
+      ],
+      "source_created_at": "2025-10-29T00:01:29Z",
+      "source_created_date": "2025-10-29"
+    },
+    {
+      "repository": "CambellJSmith/DeathStroke",
+      "source_url": "https://github.com/CambellJSmith/DeathStroke",
+      "source_default_branch": "main",
+      "source_head_sha": "f22d683af918b7b5908e28465f036139c0eb9117",
+      "destination": "models/DeathStroke",
+      "tracked_file_count": 7,
+      "model_file_count": 4,
+      "total_bytes": 21648658,
+      "files": [
+        ".gitattributes",
+        "Articulated.blend",
+        "Black.stl",
+        "DeathStroke.3mf",
+        "LICENSE",
+        "Orange.stl",
+        "README.md"
+      ],
+      "source_created_at": "2025-09-07T12:57:02Z",
+      "source_created_date": "2025-09-07"
+    },
+    {
+      "repository": "CambellJSmith/FatherDay",
+      "source_url": "https://github.com/CambellJSmith/FatherDay",
+      "source_default_branch": "main",
+      "source_head_sha": "49873c79be05fd4d272c628bba23273ca33abfd3",
+      "destination": "models/FatherDay",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 2408503,
+      "files": [
+        ".gitattributes",
+        "Card.blend",
+        "Card.stl",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf"
+      ],
+      "source_created_at": "2025-06-15T01:27:01Z",
+      "source_created_date": "2025-06-15"
+    },
+    {
+      "repository": "CambellJSmith/Femur",
+      "source_url": "https://github.com/CambellJSmith/Femur",
+      "source_default_branch": "main",
+      "source_head_sha": "03e3c5bad307ba876c7ebc5256c6e4d3a4f2d9e4",
+      "destination": "models/Femur",
+      "tracked_file_count": 4,
+      "model_file_count": 1,
+      "total_bytes": 12733573,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend"
+      ],
+      "source_created_at": "2025-09-07T12:52:52Z",
+      "source_created_date": "2025-09-07"
+    },
+    {
+      "repository": "CambellJSmith/FlumpVase",
+      "source_url": "https://github.com/CambellJSmith/FlumpVase",
+      "source_default_branch": "main",
+      "source_head_sha": "afc2f7ce3609a4496400b6d8100cc834666bcdb8",
+      "destination": "models/FlumpVase",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 1202421,
+      "files": [
+        ".gitattributes",
+        "FlumpVase.blend",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-06-12T13:23:53Z",
+      "source_created_date": "2025-06-12"
+    },
+    {
+      "repository": "CambellJSmith/Foobooloo",
+      "source_url": "https://github.com/CambellJSmith/Foobooloo",
+      "source_default_branch": "main",
+      "source_head_sha": "57ad2f2b362a9111a9e92880224ce7f8a5209ca9",
+      "destination": "models/Foobooloo",
+      "tracked_file_count": 8,
+      "model_file_count": 5,
+      "total_bytes": 10997835,
+      "files": [
+        ".gitattributes",
+        "Assembly.3mf",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend",
+        "Untitled.blend1",
+        "Untitled.blend11",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-07-22T17:10:07Z",
+      "source_created_date": "2025-07-22"
+    },
+    {
+      "repository": "CambellJSmith/Fox",
+      "source_url": "https://github.com/CambellJSmith/Fox",
+      "source_default_branch": "main",
+      "source_head_sha": "f17139e1677fc1f8e84e70f2d7f41fc607a80f91",
+      "destination": "models/Fox",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 57009315,
+      "files": [
+        ".gitattributes",
+        "009b8330-fc06-45c0-b9fe-845b2f41f9a1.3mf",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-09-07T12:53:54Z",
+      "source_created_date": "2025-09-07"
+    },
+    {
+      "repository": "CambellJSmith/GemBand",
+      "source_url": "https://github.com/CambellJSmith/GemBand",
+      "source_default_branch": "main",
+      "source_head_sha": "058abec835d2960708fa77bed0cc4ce84cf23d55",
+      "destination": "models/GemBand",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 835228,
+      "files": [
+        ".gitattributes",
+        "Assembly.3mf",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-10-29T00:12:19Z",
+      "source_created_date": "2025-10-29"
+    },
+    {
+      "repository": "CambellJSmith/Ghostie",
+      "source_url": "https://github.com/CambellJSmith/Ghostie",
+      "source_default_branch": "main",
+      "source_head_sha": "301a600949275ad8c9eb7b64852524e4d5ecc970",
+      "destination": "models/Ghostie",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 2433878,
+      "files": [
+        ".gitattributes",
+        "Ghostie.3mf",
+        "Ghostie.blend",
+        "Ghostie.stl",
+        "LICENSE",
+        "README.md"
+      ],
+      "source_created_at": "2025-10-29T00:05:53Z",
+      "source_created_date": "2025-10-29"
+    },
+    {
+      "repository": "CambellJSmith/GlueHolder",
+      "source_url": "https://github.com/CambellJSmith/GlueHolder",
+      "source_default_branch": "main",
+      "source_head_sha": "eb3fd0d62dd4341f2c8f725b15b960685c13bd19",
+      "destination": "models/GlueHolder",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 1998344,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-06-06T04:13:39Z",
+      "source_created_date": "2025-06-06"
+    },
+    {
+      "repository": "CambellJSmith/GoblinHelmet",
+      "source_url": "https://github.com/CambellJSmith/GoblinHelmet",
+      "source_default_branch": "main",
+      "source_head_sha": "ba544cc0776a7b136fd094e13066cdeb982625ad",
+      "destination": "models/GoblinHelmet",
+      "tracked_file_count": 7,
+      "model_file_count": 4,
+      "total_bytes": 4241837,
+      "files": [
+        ".gitattributes",
+        "Helmet.3mf",
+        "Helmet.blend1",
+        "Helmet.blend11",
+        "Helmet.stl",
+        "LICENSE",
+        "README.md"
+      ],
+      "source_created_at": "2025-07-02T02:05:04Z",
+      "source_created_date": "2025-07-02"
+    },
+    {
+      "repository": "CambellJSmith/GreatBall",
+      "source_url": "https://github.com/CambellJSmith/GreatBall",
+      "source_default_branch": "main",
+      "source_head_sha": "19aacd9612df78ff6a28768a4f8000f9f6eda623",
+      "destination": "models/GreatBall",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 1494446,
+      "files": [
+        ".gitattributes",
+        "GreatBall.3mf",
+        "Greatball.blend",
+        "Greatball.stl",
+        "LICENSE",
+        "README.md"
+      ],
+      "source_created_at": "2025-08-20T02:45:51Z",
+      "source_created_date": "2025-08-20"
+    },
+    {
+      "repository": "CambellJSmith/GreenLanternRingUpgrade",
+      "source_url": "https://github.com/CambellJSmith/GreenLanternRingUpgrade",
+      "source_default_branch": "main",
+      "source_head_sha": "d31bafd0a64d47d47cf17862482c402859816691",
+      "destination": "models/GreenLanternRingUpgrade",
+      "tracked_file_count": 4,
+      "model_file_count": 1,
+      "total_bytes": 516071,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend"
+      ],
+      "source_created_at": "2025-06-06T04:14:39Z",
+      "source_created_date": "2025-06-06"
+    },
+    {
+      "repository": "CambellJSmith/HeavyBall",
+      "source_url": "https://github.com/CambellJSmith/HeavyBall",
+      "source_default_branch": "main",
+      "source_head_sha": "c65d24ff3e22fb87196e77cb849a4a27dd3aba75",
+      "destination": "models/HeavyBall",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 2702348,
+      "files": [
+        ".gitattributes",
+        "HeavyBall.3mf",
+        "Heavyball.blend",
+        "Heavyball.stl",
+        "LICENSE",
+        "README.md"
+      ],
+      "source_created_at": "2025-08-21T12:41:10Z",
+      "source_created_date": "2025-08-21"
+    },
+    {
+      "repository": "CambellJSmith/Heel",
+      "source_url": "https://github.com/CambellJSmith/Heel",
+      "source_default_branch": "main",
+      "source_head_sha": "16bdd43bee2ba58e0e5634a8128f386fb3116324",
+      "destination": "models/Heel",
+      "tracked_file_count": 8,
+      "model_file_count": 5,
+      "total_bytes": 6339674,
+      "files": [
+        ".gitattributes",
+        "Heeltop.3mf",
+        "Heeltop.stl",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend",
+        "Untitled.stl",
+        "heelSole.stl"
+      ],
+      "source_created_at": "2025-07-24T01:54:51Z",
+      "source_created_date": "2025-07-24"
+    },
+    {
+      "repository": "CambellJSmith/HexBox",
+      "source_url": "https://github.com/CambellJSmith/HexBox",
+      "source_default_branch": "main",
+      "source_head_sha": "a2760240d1cab104591a75d7aeff791e290cef03",
+      "destination": "models/HexBox",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 824780,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-06-26T22:24:03Z",
+      "source_created_date": "2025-06-26"
+    },
+    {
+      "repository": "CambellJSmith/HorrorClown",
+      "source_url": "https://github.com/CambellJSmith/HorrorClown",
+      "source_default_branch": "main",
+      "source_head_sha": "727ec811baedad0be99ada9cdf42a1345a7adfb0",
+      "destination": "models/HorrorClown",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 29990595,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-08-02T11:23:53Z",
+      "source_created_date": "2025-08-02"
+    },
+    {
+      "repository": "CambellJSmith/IcecreamMagnets",
+      "source_url": "https://github.com/CambellJSmith/IcecreamMagnets",
+      "source_default_branch": "main",
+      "source_head_sha": "27284887f4023239e82e5447e58b3dd49cb376df",
+      "destination": "models/IcecreamMagnets",
+      "tracked_file_count": 10,
+      "model_file_count": 7,
+      "total_bytes": 12675845,
+      "files": [
+        ".gitattributes",
+        "Icecream.3mf",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend",
+        "box.stl",
+        "brown.stl",
+        "green.stl",
+        "red.stl",
+        "white.stl"
+      ],
+      "source_created_at": "2025-07-28T03:39:05Z",
+      "source_created_date": "2025-07-28"
+    },
+    {
+      "repository": "CambellJSmith/Incredibles",
+      "source_url": "https://github.com/CambellJSmith/Incredibles",
+      "source_default_branch": "main",
+      "source_head_sha": "1c524a02f63b8c866dc55960363f85f7baad1221",
+      "destination": "models/Incredibles",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 6790104,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-09-13T02:11:51Z",
+      "source_created_date": "2025-09-13"
+    },
+    {
+      "repository": "CambellJSmith/Jar",
+      "source_url": "https://github.com/CambellJSmith/Jar",
+      "source_default_branch": "main",
+      "source_head_sha": "5a8ae717fc64a6b015298f6710f9754fc2a0945b",
+      "destination": "models/Jar",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 2070355,
+      "files": [
+        ".gitattributes",
+        "Jar.3mf",
+        "Jar.blend",
+        "Jar.stl",
+        "LICENSE",
+        "README.md"
+      ],
+      "source_created_at": "2025-08-16T17:29:49Z",
+      "source_created_date": "2025-08-16"
+    },
+    {
+      "repository": "CambellJSmith/K1CStuffHolder",
+      "source_url": "https://github.com/CambellJSmith/K1CStuffHolder",
+      "source_default_branch": "main",
+      "source_head_sha": "7fb05e94cfb3c84811953a97c6cef88a61988c43",
+      "destination": "models/K1CStuffHolder",
+      "tracked_file_count": 4,
+      "model_file_count": 2,
+      "total_bytes": 13363761,
+      "files": [
+        "K1CStuff Holder.stl",
+        "LICENSE",
+        "README.md",
+        "StuffHolder.gcode"
+      ],
+      "source_created_at": "2025-06-05T10:08:39Z",
+      "source_created_date": "2025-06-05"
+    },
+    {
+      "repository": "CambellJSmith/Kawasaki",
+      "source_url": "https://github.com/CambellJSmith/Kawasaki",
+      "source_default_branch": "main",
+      "source_head_sha": "bc78150e90ed504346f66617bb566d58c1c89055",
+      "destination": "models/Kawasaki",
+      "tracked_file_count": 10,
+      "model_file_count": 5,
+      "total_bytes": 14931357,
+      "files": [
+        ".gitattributes",
+        "Kawasaki.png",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.blend1",
+        "Untitled.gcode",
+        "Untitled.stl",
+        "path1.svg"
+      ],
+      "source_created_at": "2025-06-15T01:02:55Z",
+      "source_created_date": "2025-06-15"
+    },
+    {
+      "repository": "CambellJSmith/Lightsaber",
+      "source_url": "https://github.com/CambellJSmith/Lightsaber",
+      "source_default_branch": "main",
+      "source_head_sha": "a4140c3bddb29944754bee15d11200dc34772842",
+      "destination": "models/Lightsaber",
+      "tracked_file_count": 8,
+      "model_file_count": 5,
+      "total_bytes": 11121539,
+      "files": [
+        ".gitattributes",
+        "Accent.stl",
+        "Blade.stl",
+        "LICENSE",
+        "Matte.stl",
+        "Metallic.stl",
+        "README.md",
+        "Untitled.blend"
+      ],
+      "source_created_at": "2025-08-10T08:56:58Z",
+      "source_created_date": "2025-08-10"
+    },
+    {
+      "repository": "CambellJSmith/LuxuryBall",
+      "source_url": "https://github.com/CambellJSmith/LuxuryBall",
+      "source_default_branch": "main",
+      "source_head_sha": "09a87831a41a0b20a9bd12bc8e1adbd645a3da44",
+      "destination": "models/LuxuryBall",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 2013980,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "LuxuryBall.3mf",
+        "LuxuryBall.blend",
+        "LuxuryBall.stl",
+        "README.md"
+      ],
+      "source_created_at": "2025-08-29T00:05:05Z",
+      "source_created_date": "2025-08-29"
+    },
+    {
+      "repository": "CambellJSmith/Masterball",
+      "source_url": "https://github.com/CambellJSmith/Masterball",
+      "source_default_branch": "main",
+      "source_head_sha": "37dfeb881b3d35ace297cb77027d865516361fe8",
+      "destination": "models/Masterball",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 2051940,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "Masterball.3mf",
+        "Masterball.blend",
+        "Masterball.stl",
+        "README.md"
+      ],
+      "source_created_at": "2025-08-20T02:47:04Z",
+      "source_created_date": "2025-08-20"
+    },
+    {
+      "repository": "CambellJSmith/NiceBox",
+      "source_url": "https://github.com/CambellJSmith/NiceBox",
+      "source_default_branch": "main",
+      "source_head_sha": "e49134c0f4183447c758f2f4a6953251b87ef326",
+      "destination": "models/NiceBox",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 1014596,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-10-29T00:06:48Z",
+      "source_created_date": "2025-10-29"
+    },
+    {
+      "repository": "CambellJSmith/ParkBench",
+      "source_url": "https://github.com/CambellJSmith/ParkBench",
+      "source_default_branch": "main",
+      "source_head_sha": "840c4d75b9bed388dcf4cddf5ccadd8e7247dfac",
+      "destination": "models/ParkBench",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 182937,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "Parkbench.3mf",
+        "Parkbench.blend",
+        "Parkbench.stl",
+        "README.md"
+      ],
+      "source_created_at": "2025-08-21T17:29:04Z",
+      "source_created_date": "2025-08-21"
+    },
+    {
+      "repository": "CambellJSmith/Paw",
+      "source_url": "https://github.com/CambellJSmith/Paw",
+      "source_default_branch": "main",
+      "source_head_sha": "d01c0eefd0891b2047405af6e141949a2522226f",
+      "destination": "models/Paw",
+      "tracked_file_count": 6,
+      "model_file_count": 2,
+      "total_bytes": 1121807,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend",
+        "Untitled.blend1",
+        "dog-paw-svgrepo-com.svg"
+      ],
+      "source_created_at": "2025-06-06T04:14:09Z",
+      "source_created_date": "2025-06-06"
+    },
+    {
+      "repository": "CambellJSmith/PhoebeCrown",
+      "source_url": "https://github.com/CambellJSmith/PhoebeCrown",
+      "source_default_branch": "main",
+      "source_head_sha": "b1a890be2432ea98d27da86ff223808bf6968e76",
+      "destination": "models/PhoebeCrown",
+      "tracked_file_count": 13,
+      "model_file_count": 8,
+      "total_bytes": 13645973,
+      "files": [
+        ".gitattributes",
+        "Crown.blend",
+        "Crown.blend1",
+        "CrownHigh.3mf",
+        "CrownHigh.stl",
+        "CrownLow.3mf",
+        "CrownLow.stl",
+        "Gem.3mf",
+        "LICENSE",
+        "README.md",
+        "b90d503b-9441-4954-844f-6a5b0f68bd1a.png",
+        "gem.stl",
+        "path1.svg"
+      ],
+      "source_created_at": "2025-06-07T01:00:38Z",
+      "source_created_date": "2025-06-07"
+    },
+    {
+      "repository": "CambellJSmith/PlantPots",
+      "source_url": "https://github.com/CambellJSmith/PlantPots",
+      "source_default_branch": "main",
+      "source_head_sha": "7b881438240d4a4024451d526f54f621d87fa421",
+      "destination": "models/PlantPots",
+      "tracked_file_count": 7,
+      "model_file_count": 3,
+      "total_bytes": 24298945,
+      "files": [
+        ".gitattributes",
+        "CupCake.svg",
+        "LICENSE",
+        "PrintableFIle.stl",
+        "Sliced.3mf",
+        "Tree.svg",
+        "WorldTreePlanter.blend1"
+      ],
+      "source_created_at": "2025-06-08T14:15:04Z",
+      "source_created_date": "2025-06-08"
+    },
+    {
+      "repository": "CambellJSmith/Pokeball",
+      "source_url": "https://github.com/CambellJSmith/Pokeball",
+      "source_default_branch": "main",
+      "source_head_sha": "d4acf892d14987b6269e83c67ce68caaaca94f3e",
+      "destination": "models/Pokeball",
+      "tracked_file_count": 7,
+      "model_file_count": 4,
+      "total_bytes": 1907026,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "Pokeball.blend",
+        "Pokeball.stl",
+        "PokeballX1.3mf",
+        "PokeballX4.3mf",
+        "README.md"
+      ],
+      "source_created_at": "2025-08-19T13:53:02Z",
+      "source_created_date": "2025-08-19"
+    },
+    {
+      "repository": "CambellJSmith/Poopoo",
+      "source_url": "https://github.com/CambellJSmith/Poopoo",
+      "source_default_branch": "main",
+      "source_head_sha": "8bbc9da2ea53f675840f7621656478995a5b0b26",
+      "destination": "models/Poopoo",
+      "tracked_file_count": 4,
+      "model_file_count": 1,
+      "total_bytes": 562350,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "base.3mf"
+      ],
+      "source_created_at": "2025-07-28T03:38:26Z",
+      "source_created_date": "2025-07-28"
+    },
+    {
+      "repository": "CambellJSmith/Pumpkin",
+      "source_url": "https://github.com/CambellJSmith/Pumpkin",
+      "source_default_branch": "main",
+      "source_head_sha": "1770bd7b0ee7ff6ccf46b72c838a63c5ac06bcca",
+      "destination": "models/Pumpkin",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 19479084,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "Pumpkin.3mf",
+        "Pumpkin.blend",
+        "Pumpkin.stl",
+        "README.md"
+      ],
+      "source_created_at": "2025-09-02T18:19:31Z",
+      "source_created_date": "2025-09-02"
+    },
+    {
+      "repository": "CambellJSmith/Pumpkin-Magnet",
+      "source_url": "https://github.com/CambellJSmith/Pumpkin-Magnet",
+      "source_default_branch": "main",
+      "source_head_sha": "286b8eb77e12e9b248cbdf539886a0b64c333d23",
+      "destination": "models/Pumpkin-Magnet",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 8559463,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-10-29T00:11:38Z",
+      "source_created_date": "2025-10-29"
+    },
+    {
+      "repository": "CambellJSmith/QRickRoll",
+      "source_url": "https://github.com/CambellJSmith/QRickRoll",
+      "source_default_branch": "main",
+      "source_head_sha": "ab81a431d2129858faef82836d74f6b1e1302878",
+      "destination": "models/QRickRoll",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 1149342,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend",
+        "Untitled.stl",
+        "Untitled.stl.cxprj.3mf"
+      ],
+      "source_created_at": "2025-06-06T04:15:15Z",
+      "source_created_date": "2025-06-06"
+    },
+    {
+      "repository": "CambellJSmith/QuickBall",
+      "source_url": "https://github.com/CambellJSmith/QuickBall",
+      "source_default_branch": "main",
+      "source_head_sha": "80b1e1fb118fb940b446f8fd08c6a2a0cf420526",
+      "destination": "models/QuickBall",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 1566373,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "QuickBall.3mf",
+        "QuickBall.blend",
+        "QuickBall.stl",
+        "README.md"
+      ],
+      "source_created_at": "2025-08-21T17:32:12Z",
+      "source_created_date": "2025-08-21"
+    },
+    {
+      "repository": "CambellJSmith/RockMonster",
+      "source_url": "https://github.com/CambellJSmith/RockMonster",
+      "source_default_branch": "main",
+      "source_head_sha": "e0ea05f97162496591cd761804a738fd70d01d6c",
+      "destination": "models/RockMonster",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 20523709,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-08-16T23:03:18Z",
+      "source_created_date": "2025-08-16"
+    },
+    {
+      "repository": "CambellJSmith/ScifiGun",
+      "source_url": "https://github.com/CambellJSmith/ScifiGun",
+      "source_default_branch": "main",
+      "source_head_sha": "23d74efa4409746487c16fb4b08e5ca77d483787",
+      "destination": "models/ScifiGun",
+      "tracked_file_count": 11,
+      "model_file_count": 8,
+      "total_bytes": 27396036,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend",
+        "Untitled.blend1",
+        "Untitled.blend2",
+        "all.stl",
+        "colour.stl",
+        "grip.stl",
+        "gunbody.3mf",
+        "gunbody.stl"
+      ],
+      "source_created_at": "2025-08-10T08:55:44Z",
+      "source_created_date": "2025-08-10"
+    },
+    {
+      "repository": "CambellJSmith/SegmentedDemonMask",
+      "source_url": "https://github.com/CambellJSmith/SegmentedDemonMask",
+      "source_default_branch": "main",
+      "source_head_sha": "f339c84f0074efdd1a72e8ebd7797bd0f10511da",
+      "destination": "models/SegmentedDemonMask",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 22506703,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-08-07T23:30:15Z",
+      "source_created_date": "2025-08-07"
+    },
+    {
+      "repository": "CambellJSmith/SharpMask",
+      "source_url": "https://github.com/CambellJSmith/SharpMask",
+      "source_default_branch": "main",
+      "source_head_sha": "4be07506ade094fd68ab8510c5cb3d260b37ddc3",
+      "destination": "models/SharpMask",
+      "tracked_file_count": 11,
+      "model_file_count": 7,
+      "total_bytes": 37889283,
+      "files": [
+        ".gitattributes",
+        "10732d39-d5f2-4071-ba55-5194484e8432.png",
+        "CrowmParts.stl",
+        "Gem.3mf",
+        "Gem.gcode",
+        "Gem.stl",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend",
+        "Untitled.blend1",
+        "mask.gcode"
+      ],
+      "source_created_at": "2025-06-21T19:32:11Z",
+      "source_created_date": "2025-06-21"
+    },
+    {
+      "repository": "CambellJSmith/Shrekaducks",
+      "source_url": "https://github.com/CambellJSmith/Shrekaducks",
+      "source_default_branch": "main",
+      "source_head_sha": "937268c15d617535ce13dd0a66f3a4cbc63ab65d",
+      "destination": "models/Shrekaducks",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 78739113,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.obj"
+      ],
+      "source_created_at": "2025-08-17T22:48:47Z",
+      "source_created_date": "2025-08-17"
+    },
+    {
+      "repository": "CambellJSmith/Skull",
+      "source_url": "https://github.com/CambellJSmith/Skull",
+      "source_default_branch": "main",
+      "source_head_sha": "9c6100b8b60b8e1f1cb1cf982648513269268175",
+      "destination": "models/Skull",
+      "tracked_file_count": 7,
+      "model_file_count": 4,
+      "total_bytes": 67592136,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.blend1",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-09-07T12:54:36Z",
+      "source_created_date": "2025-09-07"
+    },
+    {
+      "repository": "CambellJSmith/SpiralVase",
+      "source_url": "https://github.com/CambellJSmith/SpiralVase",
+      "source_default_branch": "main",
+      "source_head_sha": "9e2b2f1057e8b6bb4dafea55d7022bf92856953a",
+      "destination": "models/SpiralVase",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 714937,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Vase.3mf",
+        "Vase.blend",
+        "Vase.stl"
+      ],
+      "source_created_at": "2025-06-09T21:09:00Z",
+      "source_created_date": "2025-06-09"
+    },
+    {
+      "repository": "CambellJSmith/Starmie",
+      "source_url": "https://github.com/CambellJSmith/Starmie",
+      "source_default_branch": "main",
+      "source_head_sha": "29efb4368093f7ffa624fd9a33141fab4ad9c1f0",
+      "destination": "models/Starmie",
+      "tracked_file_count": 7,
+      "model_file_count": 4,
+      "total_bytes": 1657663,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.blend1",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-09-12T05:25:47Z",
+      "source_created_date": "2025-09-12"
+    },
+    {
+      "repository": "CambellJSmith/StarTrek-Holder",
+      "source_url": "https://github.com/CambellJSmith/StarTrek-Holder",
+      "source_default_branch": "main",
+      "source_head_sha": "78e9f5ddea77a21022298cfc8f7b06a230f38898",
+      "destination": "models/StarTrek-Holder",
+      "tracked_file_count": 9,
+      "model_file_count": 6,
+      "total_bytes": 9003424,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Stand.stl",
+        "Symbol.stl",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.blend1",
+        "pin.stl"
+      ],
+      "source_created_at": "2025-06-09T21:14:12Z",
+      "source_created_date": "2025-06-09"
+    },
+    {
+      "repository": "CambellJSmith/ThinVase",
+      "source_url": "https://github.com/CambellJSmith/ThinVase",
+      "source_default_branch": "main",
+      "source_head_sha": "58239ced1425ee2c4517f70639c4added5c88535",
+      "destination": "models/ThinVase",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 12694576,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "ThinVase.3mf",
+        "Vase.blend",
+        "Vase.stl"
+      ],
+      "source_created_at": "2025-06-10T17:38:51Z",
+      "source_created_date": "2025-06-10"
+    },
+    {
+      "repository": "CambellJSmith/Tooth",
+      "source_url": "https://github.com/CambellJSmith/Tooth",
+      "source_default_branch": "main",
+      "source_head_sha": "edfb71aec32a749c6474c8137f4cf1eeede6d918",
+      "destination": "models/Tooth",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 12702866,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-09-07T12:53:21Z",
+      "source_created_date": "2025-09-07"
+    },
+    {
+      "repository": "CambellJSmith/Totem",
+      "source_url": "https://github.com/CambellJSmith/Totem",
+      "source_default_branch": "main",
+      "source_head_sha": "9dab0e3b7c42707515a66f181f56f71fc64cb300",
+      "destination": "models/Totem",
+      "tracked_file_count": 7,
+      "model_file_count": 3,
+      "total_bytes": 6563851,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl",
+        "il_fullxfull.2781556654_3spi-3105477148.jpg"
+      ],
+      "source_created_at": "2025-06-26T22:23:38Z",
+      "source_created_date": "2025-06-26"
+    },
+    {
+      "repository": "CambellJSmith/UltraBall",
+      "source_url": "https://github.com/CambellJSmith/UltraBall",
+      "source_default_branch": "main",
+      "source_head_sha": "88184284fcad3ac53921ba88b2c2f6d90aa25977",
+      "destination": "models/UltraBall",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 1531259,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Ultraball.3mf",
+        "Ultraball.blend",
+        "Ultraball.stl"
+      ],
+      "source_created_at": "2025-08-20T02:46:25Z",
+      "source_created_date": "2025-08-20"
+    },
+    {
+      "repository": "CambellJSmith/Unown",
+      "source_url": "https://github.com/CambellJSmith/Unown",
+      "source_default_branch": "main",
+      "source_head_sha": "6babfe9933ce8df4f1323fce5af1d3ab0dc3e673",
+      "destination": "models/Unown",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 4495094,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-10-29T00:13:26Z",
+      "source_created_date": "2025-10-29"
+    },
+    {
+      "repository": "CambellJSmith/VampireBust",
+      "source_url": "https://github.com/CambellJSmith/VampireBust",
+      "source_default_branch": "main",
+      "source_head_sha": "f334c8dcbd49f000230df16c0485a88c6cee3c77",
+      "destination": "models/VampireBust",
+      "tracked_file_count": 7,
+      "model_file_count": 4,
+      "total_bytes": 27757783,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.blend1",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-07-31T19:21:24Z",
+      "source_created_date": "2025-07-31"
+    },
+    {
+      "repository": "CambellJSmith/Witcher",
+      "source_url": "https://github.com/CambellJSmith/Witcher",
+      "source_default_branch": "main",
+      "source_head_sha": "c41ac9bbe9ad7c7a05982528e5bc0993a321e60a",
+      "destination": "models/Witcher",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 5247579,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Untitled.3mf",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-07-29T14:32:30Z",
+      "source_created_date": "2025-07-29"
+    },
+    {
+      "repository": "CambellJSmith/WitcherSigns",
+      "source_url": "https://github.com/CambellJSmith/WitcherSigns",
+      "source_default_branch": "main",
+      "source_head_sha": "ba59f4f69e4e0573b4f57a3cf41b224e1e3dac5d",
+      "destination": "models/WitcherSigns",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 730610,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "Signs.3mf",
+        "Signs.blend",
+        "Signs.stl"
+      ],
+      "source_created_at": "2025-08-01T22:33:29Z",
+      "source_created_date": "2025-08-01"
+    },
+    {
+      "repository": "CambellJSmith/Wolverine",
+      "source_url": "https://github.com/CambellJSmith/Wolverine",
+      "source_default_branch": "main",
+      "source_head_sha": "d2e5dccc36a1a91cb88e4b39015341cd12722f0f",
+      "destination": "models/Wolverine",
+      "tracked_file_count": 8,
+      "model_file_count": 5,
+      "total_bytes": 23906293,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "brown.3mf",
+        "brown.stl",
+        "wolverine.blend",
+        "wolverine.blend1",
+        "yellow.stl"
+      ],
+      "source_created_at": "2025-07-26T22:14:10Z",
+      "source_created_date": "2025-07-26"
+    },
+    {
+      "repository": "CambellJSmith/Yamahooma",
+      "source_url": "https://github.com/CambellJSmith/Yamahooma",
+      "source_default_branch": "main",
+      "source_head_sha": "12705413ddffada6692c17f00ac41893510b828d",
+      "destination": "models/Yamahooma",
+      "tracked_file_count": 6,
+      "model_file_count": 3,
+      "total_bytes": 18099578,
+      "files": [
+        ".gitattributes",
+        "Assembly.3mf",
+        "LICENSE",
+        "README.md",
+        "Untitled.blend",
+        "Untitled.stl"
+      ],
+      "source_created_at": "2025-07-23T20:05:44Z",
+      "source_created_date": "2025-07-23"
+    }
+  ],
+  "skipped_repository_count": 22,
+  "skipped_repositories": [
+    {
+      "repository": "CambellJSmith/3D-Model-Dump",
+      "reason": "destination repository"
+    },
+    {
+      "repository": "CambellJSmith/AnimaticLogo",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 5
+    },
+    {
+      "repository": "CambellJSmith/BeamBounce",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 9
+    },
+    {
+      "repository": "CambellJSmith/BeepBoop",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 69
+    },
+    {
+      "repository": "CambellJSmith/Boxer",
+      "reason": "contains non-model project files: Assets/Faces.meta, Assets/Faces/Michael.png.meta, Assets/Faces/Owen.png.meta, Assets/InputSystem.meta, Assets/InputSystem/InputSystem_Actions.cs, Assets/InputSystem/InputSystem_Actions.cs.meta, Assets/InputSystem/InputSystem_Actions.inputactions, Assets/InputSystem/InputSystem_Actions.inputactions.meta, and 105 more",
+      "tracked_file_count": 142
+    },
+    {
+      "repository": "CambellJSmith/Cambell-s-Website",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 1
+    },
+    {
+      "repository": "CambellJSmith/City-of-Nothing",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 9
+    },
+    {
+      "repository": "CambellJSmith/Feesh",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 85
+    },
+    {
+      "repository": "CambellJSmith/FishTank",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 114
+    },
+    {
+      "repository": "CambellJSmith/Flickshift",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 7
+    },
+    {
+      "repository": "CambellJSmith/Mozonk",
+      "reason": "private Unity project containing engine/project files; not model-only"
+    },
+    {
+      "repository": "CambellJSmith/OddityBox",
+      "reason": "private Godot/game project containing code and engine files; not model-only"
+    },
+    {
+      "repository": "CambellJSmith/PipeSlugs",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 67
+    },
+    {
+      "repository": "CambellJSmith/PocketPetPal",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 6
+    },
+    {
+      "repository": "CambellJSmith/Pokedex",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 4
+    },
+    {
+      "repository": "CambellJSmith/Pokemon-Hatchery",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 25
+    },
+    {
+      "repository": "CambellJSmith/PokemonMMOShinyDetector",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 9
+    },
+    {
+      "repository": "CambellJSmith/Sanic",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 100
+    },
+    {
+      "repository": "CambellJSmith/Swing",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 65
+    },
+    {
+      "repository": "CambellJSmith/TankTrip",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 616
+    },
+    {
+      "repository": "CambellJSmith/The-Harvest",
+      "reason": "private repository with no model content"
+    },
+    {
+      "repository": "CambellJSmith/turnBasedDCrawler",
+      "reason": "contains no recognized 3D model or 3D-print files",
+      "tracked_file_count": 107
+    }
+  ],
+  "readme_source_metadata": {
+    "repository_field": "source repository URL",
+    "date_field": "original GitHub repository creation date in UTC",
+    "updated_readme_count": 76,
+    "created_readme_count": 5
+  }
+}
