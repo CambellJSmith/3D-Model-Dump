@@ -1,0 +1,47 @@
+partdown 2
+part "Camera head" {
+  material "PLA"
+  color "#5a5d63"
+  made by print(walls: 3, infill: 15)
+  or made by print, material "PETG"
+
+  // Backing plate with the two lamp pods
+  sketch plate_plan on xz(56.3) { outline = polygon([[-20, 2.5], [20, 2.5], [26, 15], [33, 18.9], [34.8, 19.4], [35.6, 21], [35.6, 38], [28.5, 44.5], [-28.5, 44.5], [-35.6, 38], [-35.6, 21], [-34.8, 19.4], [-33, 18.9], [-26, 15]]) }
+  plate = extrude(plate_plan, 11)
+  pod_bevel = chamfer(edges(plate.front), 0.8)
+
+  // Raised frames that the lamps sit back inside
+  sketch bezel_plan on xz(66.5) {
+    right_bezel = polygon([[25.9, 20.6], [25.9, 18.6], [27.2, 17.2], [32.2, 18.9], [33.9, 19.6], [33.9, 38.6], [32.4, 40.2], [27.3, 40.6], [25.9, 39.4]])
+    outline = right_bezel + mirror(right_bezel, across: y)
+  }
+  bezels = extrude(bezel_plan, 2.5)
+
+  // Octagonal camera housing
+  sketch snout_low on xz(66) { outline = polygon([[-14, 3.5], [14, 3.5], [23, 12], [23, 36], [14, 44.5], [-14, 44.5], [-23, 36], [-23, 12]]) }
+  sketch snout_high on xz(84) { outline = polygon([[-12, 5], [12, 5], [19.5, 12.5], [19.5, 35.5], [12, 43], [-12, 43], [-19.5, 35.5], [-19.5, 12.5]]) }
+  snout = loft([snout_low, snout_high])
+
+  // Stepped recess and lens bore
+  sketch rim_plan on xz(84) { outline = polygon([[-10.8, 7.6], [10.8, 7.6], [16.9, 13.7], [16.9, 34.3], [10.8, 40.4], [-10.8, 40.4], [-16.9, 34.3], [-16.9, 13.7]]) }
+  rim = cut(rim_plan, depth: 3)
+  sketch bore_plan on xz(84) { outline = circle(r: 13.2, center: [0, 24]) }
+  bore = cut(bore_plan, depth: 14)
+
+  // Groove that the lens barrel clicks into
+  sketch click_plan on xz(75) { outline = circle(r: 13.7, center: [0, 24]) }
+  click = cut(click_plan, depth: 1.6)
+
+  // Lamp slots with a wider back that the lamps' barbs catch behind
+  sketch lamp_plan on xz(70) { outline = rect(5.4, 18.4, center: [29.8, 29.4]) + rect(5.4, 18.4, center: [-29.8, 29.4]) }
+  lamp_slots = cut(lamp_plan)
+  sketch catch_plan on xz(58.9) { outline = rect(6.6, 18.4, center: [29.8, 29.4]) + rect(6.6, 18.4, center: [-29.8, 29.4]) }
+  catches = cut(catch_plan, depth: 2.6)
+
+  // Dovetail groove, open below: the head slides down onto the core's rail
+  sketch groove_plan on xy(38.8) { outline = polygon([[-6.3, -56], [6.3, -56], [6.3, -56.3], [9.4, -60.4], [-9.4, -60.4], [-6.3, -56.3]]) }
+  groove = cut(groove_plan, depth: 36.8)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.start, at: [0, 0])
+}

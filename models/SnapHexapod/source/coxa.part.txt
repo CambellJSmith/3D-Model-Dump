@@ -1,0 +1,67 @@
+partdown 2
+part "Hip link" {
+  material "PETG"
+  color "#5a5d63"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS", walls: 4), material "PA12"
+
+  param pin_r: length = 7.5 in 6..9 "Hub pin radius"
+  param lip: length = 0.4 in 0.2..0.7 "Snap lip"
+  param reach: length = 26 in 24..34 "Yaw axis to hub"
+
+  // The half-lap disc that the thigh turns on
+  sketch lap_plan on xz(-7) {
+    disc = circle(r: 10)
+    neck = polygon([[0, -9], [-12, -9], [-12, 5], [-4, 9]])
+    outline = disc + neck
+  }
+  lap = extrude(lap_plan, 7)
+
+  // The full-width block between the hub and the body
+  sketch block_plan on xz(-7) {
+    outline = polygon([[-10.8, -8], [-10.8, 4], [-13.5, 5], [7 - reach, 5], [7 - reach, -9], [-13, -9]])
+  }
+  block = extrude(block_plan, 14)
+  block_bevel = chamfer(edges(block.front), 1.6)
+
+  // The slim post that turns inside the body
+  sketch post_plan on xz(-7) {
+    outline = rect(12.5, 13.7, center: [-reach + 1.75, -2])
+  }
+  post = extrude(post_plan, 7)
+
+  // Yaw pegs: flat on one side so that they print lying down
+  sketch peg_plan on xy(-13) {
+    outline = circle(r: 4, center: [-reach, 3.5]) & rect(10, 7.5, center: [-reach, 3.25])
+  }
+  pegs = extrude(peg_plan, 22.8)
+
+  // Snap pin: the thigh's split ring clicks over its lip
+  sketch pin_plan on xz(-1) { outline = circle(r: pin_r) }
+  pin = extrude(pin_plan, 8.05)
+  sketch lip_a on xz(7.05) { outline = circle(r: pin_r) }
+  sketch lip_b on xz(7.45) { outline = circle(r: pin_r + lip) }
+  lip_under = loft([lip_a, lip_b])
+  lip_band = extrude(lip_b, 0.4)
+  sketch lip_c on xz(7.85) { outline = circle(r: pin_r + lip) }
+  sketch lip_d on xz(8.75) { outline = circle(r: pin_r - 0.5) }
+  lip_lead = loft([lip_c, lip_d])
+
+  // 24 flutes give a click every 15 degrees
+  sketch flute_plan on xz(7.05) { outline = spin(circle(r: 0.8, center: [pin_r + 0.45, 0]), count: 24) }
+  flutes = cut(flute_plan, depth: 6.95)
+
+  // Two gates in the lip let the ring's click bumps through as the thigh goes on
+  sketch gate_plan on xz(9) { outline = turn(circle(r: 1, center: [pin_r + 0.6, 0]), 60 deg) + turn(circle(r: 1, center: [pin_r + 0.6, 0]), -150 deg) }
+  gates = cut(gate_plan, depth: 8.9)
+
+  // Concentric rings, as on the picture's hubs
+  sketch cap_plan on xz(8.75) { outline = circle(r: 5) - circle(r: 4) }
+  cap_ring = cut(cap_plan, depth: 0.7)
+  sketch back_plan on lap.start { outline = circle(r: 7.9) - circle(r: 7) }
+  back_ring = cut(back_plan, depth: 0.6)
+
+  frame hub = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame yaw = place(origin: [-reach, 3.5, -2], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(lap.start, at: [0, 0])
+}

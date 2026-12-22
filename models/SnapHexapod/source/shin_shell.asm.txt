@@ -1,0 +1,6 @@
+partdown 2
+assembly "Shin armor with flash" {
+  use armor = part("shin_armor.part")
+  use flash = part("shin_flash.part")
+  joint flash_set = fixed(armor.seat, flash.seat, same_way: true)
+}

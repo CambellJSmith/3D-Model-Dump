@@ -1,0 +1,15 @@
+partdown 2
+part "Orange shin flash" {
+  material "PLA"
+  color "#e8681a"
+  made by print(walls: 3, infill: 20, multicolor: true, piece: "shin armor")
+  or made by print(multicolor: true, piece: "shin armor"), material "PETG"
+
+  // Fills the shin armor's pocket, flush with its outer face
+  sketch flash_plan on yz(46) { outline = polygon([[-5, -68.6], [0, -68.6], [2.6, -47], [-1.6, -35.5], [-6.4, -35.5], [-6.4, -47]]) }
+  flash = extrude(flash_plan, 9)
+  sketch face_plan on xz { outline = polygon([[49.8, -33.2], [51.5, -43], [52.5, -70], [51.5, -70], [50.5, -43], [48.8, -33.2]]) }
+  flush = cut(face_plan, outside: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

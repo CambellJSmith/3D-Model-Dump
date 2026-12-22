@@ -1,0 +1,325 @@
+{
+ "title": "Build it",
+ "about": "Print the parts and snap them together",
+ "show": "build",
+ "format": "2.118",
+ "buy": [
+  {
+   "name": "Dark gray PETG filament",
+   "note": "About {(tray.grams + coxa.grams + thigh.grams + shin.grams) as mass}, for the legs and leg tray",
+   "count": 1
+  },
+  {
+   "name": "Dark gray PLA filament",
+   "note": "About {(core.grams + head.grams + lens.grams) as mass}, for the body core, camera head and lens barrel",
+   "count": 1
+  },
+  {
+   "name": "White PLA filament",
+   "note": "About {(shell.grams + thigh_armor.grams + shin_armor.grams) as mass}, for the shell and leg armor",
+   "count": 1
+  },
+  {
+   "name": "Orange PLA filament",
+   "note": "About {(stripe.grams + shin_flash.grams) as mass}, for the stripe and shin flashes",
+   "count": 1
+  },
+  {
+   "name": "Amber PETG filament",
+   "note": "About {(glow.grams + lamp.grams) as mass}, translucent if you can get it. One spool does the lens glow and both lamps",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "Hobby knife, to clean off strings and brims",
+  "Mug or box at least {tray.zmin as length} tall, to hold the body up"
+ ],
+ "before": [
+  {
+   "title": "Print one leg first",
+   "note": "Print one hip link, thigh frame, shin, thigh armor and shin armor, then follow the leg steps. The joints should click firmly and hold a pose. If they're loose, raise the thigh frame's Click bump height a little. If they won't snap on, lower Snap lip on the hip link and shin. Then print the rest."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "shell.part"
+   ],
+   "steps": [
+    {
+     "title": "Print the shell on its tail",
+     "note": "It stands {shell.ysize as length} tall on a narrow edge, so add a brim in the slicer. Trim the brim off afterwards.",
+     "by": "print"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "shin_armor.part",
+    "shin_flash.part"
+   ],
+   "steps": [
+    {
+     "title": "Print six two-color shin armors",
+     "note": "Load white PLA in one toolhead and orange PLA in another. The orange flash is printed into the white armor, so there is nothing to fit. They stand on a small foot, so add a brim.",
+     "by": "print"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Clean up every part",
+   "note": "Trim strings and brims, above all inside the split rings and on the pins. The joints need smooth faces.",
+   "show": [
+    "leg_right_front.coxa"
+   ]
+  },
+  {
+   "title": "Snap the thigh onto the hip link",
+   "note": "Lay the hip link with its fluted pin up. Push the thigh frame's larger split ring over it until it clicks past the lip. Hold it as it stands, with the ring's two inner bumps over the two notches in the pin's lip.",
+   "moves": [
+    {
+     "on": "leg_right_front.coxa",
+     "up": [
+      -0.342,
+      -0.9397,
+      0
+     ]
+    },
+    {
+     "add": "leg_right_front.thigh",
+     "on": "leg_right_front.coxa",
+     "from": [
+      -0.342,
+      -0.9397,
+      0
+     ],
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Snap the shin into the knee",
+   "note": "Turn the leg over. Hold the shin as it stands, so that the ring's two inner bumps meet the notches in the pin's lip. Push the pin through the smaller split ring until it clicks.",
+   "moves": [
+    {
+     "on": "leg_right_front.thigh",
+     "up": [
+      0.342,
+      0.9397,
+      0
+     ]
+    },
+    {
+     "add": "leg_right_front.shin",
+     "on": "leg_right_front.thigh",
+     "from": [
+      0.342,
+      0.9397,
+      0
+     ],
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Clip on the white thigh armor",
+   "note": "Press it over the outside of the thigh until its small nubs click into the dimples.",
+   "moves": [
+    {
+     "on": "leg_right_front.thigh",
+     "up": "+z"
+    },
+    {
+     "add": "leg_right_front.thigh_armor",
+     "on": "leg_right_front.thigh",
+     "from": [
+      0.564,
+      -0.205,
+      0.8
+     ],
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Clip on the shin armor",
+   "note": "Press it onto the outside of the shin, orange flash toward the foot.",
+   "moves": [
+    {
+     "add": "leg_right_front.shin_shell",
+     "on": "leg_right_front.shin",
+     "from": [
+      0.94,
+      -0.342,
+      0
+     ],
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Build five more legs",
+   "note": "Repeat the last four steps. All six legs are the same, so any leg fits any place.",
+   "show": [
+    "leg_right_front"
+   ]
+  },
+  {
+   "title": "Set the legs in the tray",
+   "note": "Rest the tray on the mug so that the feet will hang clear. The front is the end where the leg holes are farther apart. Press each leg's lower peg into its hole, feet pointing out. On the right side the pins face the front, and on the left they face the back.",
+   "moves": [
+    {
+     "on": "tray",
+     "up": "+z"
+    },
+    {
+     "add": "leg_right_front",
+     "on": "tray",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "leg_right_mid",
+     "on": "tray",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "leg_right_rear",
+     "on": "tray",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "leg_left_front",
+     "on": "tray",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "leg_left_mid",
+     "on": "tray",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "leg_left_rear",
+     "on": "tray",
+     "from": "+z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Snap the core onto the tray",
+   "note": "The core's upright rail goes at the front. Guide the six leg pegs into the core's sockets, then press down over each of the three posts until it clicks.",
+   "moves": [
+    {
+     "add": "core",
+     "on": "tray",
+     "from": "+z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Fit the glow and lens",
+   "note": "Drop the amber disc into the camera head, ring facing out. Then squeeze the lens barrel in, slit at the bottom, until it clicks.",
+   "moves": [
+    {
+     "on": "head",
+     "up": "-y"
+    },
+    {
+     "add": "glow",
+     "on": "head",
+     "from": "-y"
+    },
+    {
+     "add": "lens",
+     "on": "head",
+     "from": "-y",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Click in the two lamps",
+   "note": "Push each lamp into its slot from the front, prongs first.",
+   "moves": [
+    {
+     "add": [
+      "lamp_right",
+      "lamp_left"
+     ],
+     "on": "head",
+     "from": "-y",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Slide the camera head on",
+   "note": "Lower the head's groove down over the core's rail until it stops. The shell will hold it down.",
+   "moves": [
+    {
+     "on": "core",
+     "up": "+z"
+    },
+    {
+     "add": "head",
+     "on": "core",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Clip the stripe onto the shell",
+   "note": "Hook the stripe's rear tongue into the slit in the roof, lay it along the groove, then press the front end down until it clicks under the nose.",
+   "moves": [
+    {
+     "add": "stripe",
+     "on": "shell",
+     "from": "+z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Press the shell on",
+   "note": "Lower it straight down over the core and head. Press each side near the front, middle and rear until all six nubs click.",
+   "moves": [
+    {
+     "add": "shell",
+     "on": "core",
+     "from": "+z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Plug in the antenna",
+   "note": "Push it down through the hole at the right rear of the shell, leaning back, until it clicks.",
+   "moves": [
+    {
+     "add": "antenna",
+     "on": "core",
+     "from": "+z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Stand it up and pose it",
+   "note": "Lift it off the mug. Hips turn in clicks of 15 degrees and knees in clicks of 20, and each leg also swings forward and back. Hold the parts on both sides of a joint when you turn it.",
+   "show": [
+    "leg_right_front"
+   ]
+  }
+ ],
+ "flexible": [
+  "stripe"
+ ]
+}

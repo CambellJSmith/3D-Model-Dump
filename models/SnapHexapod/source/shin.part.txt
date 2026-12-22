@@ -1,0 +1,56 @@
+partdown 2
+part "Shin and foot" {
+  material "PETG"
+  color "#5a5d63"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS", walls: 4), material "PA12"
+
+  param pin_r: length = 6 in 5..7 "Knee pin radius"
+  param lip: length = 0.4 in 0.2..0.7 "Snap lip"
+  let knee = [24, -20]
+  let line = [[29.5, -17.7], [37.9, -22.6], [43, -18.4], [44.3, -21], [48.2, -43.2], [49.2, -71], [51.8, -74], [53.6, -76], [53.6, -89], [40.5, -89], [33.7, -74.5], [34, -70], [37.5, -67.4], [39.8, -66.5], [28.5, -38], [17, -30.5], [17.2, -27.5]]
+
+  // A curved tongue reaches up behind the armor seam, so the knee shows no daylight
+  sketch far_plan on xz(-7) { outline = polygon(line) + circle(r: 8.2, center: knee) + ((circle(r: 17.8, center: knee) - circle(r: 14.4, center: knee)) & polygon([[24, -20], [60, -4], [60, -24]])) }
+  far_half = extrude(far_plan, 7)
+  sketch near_plan on xz(0) { outline = polygon(line) - circle(r: 8.8, center: knee) + ((circle(r: 17.8, center: knee) - circle(r: 14.4, center: knee)) & polygon([[24, -20], [60, -4], [60, -24]])) }
+  near_half = extrude(near_plan, 7)
+
+  // Knee pin: the thigh's knee ring clicks over its lip
+  sketch pin_plan on xz(-1) { outline = circle(r: pin_r, center: knee) }
+  pin = extrude(pin_plan, 8.05)
+  sketch lip_a on xz(7.05) { outline = circle(r: pin_r, center: knee) }
+  sketch lip_b on xz(7.45) { outline = circle(r: pin_r + lip, center: knee) }
+  lip_under = loft([lip_a, lip_b])
+  lip_band = extrude(lip_b, 0.4)
+  sketch lip_c on xz(7.85) { outline = circle(r: pin_r + lip, center: knee) }
+  sketch lip_d on xz(8.75) { outline = circle(r: pin_r - 0.5, center: knee) }
+  lip_lead = loft([lip_c, lip_d])
+
+  // 18 flutes give a click every 20 degrees
+  sketch flute_plan on xz(7.05) { outline = move(turn(spin(circle(r: 0.8, center: [pin_r + 0.45, 0]), count: 18), 5 deg), by: knee) }
+  flutes = cut(flute_plan, depth: 6.95)
+
+  // Two gates in the lip let the ring's click bumps through as the thigh goes on
+  sketch gate_plan on xz(9) { outline = move(turn(circle(r: 1, center: [pin_r + 0.6, 0]), 25 deg) + turn(circle(r: 1, center: [pin_r + 0.6, 0]), 245 deg), by: knee) }
+  gates = cut(gate_plan, depth: 8.9)
+
+  // The split between the toe block and the claw
+  let groove_line = [[43, -89.5], [42.6, -78], [38.5, -69]]
+  sketch toe_near on xz(7) { outline = stroke(groove_line, width: 1) }
+  toe_groove = cut(toe_near, depth: 0.8)
+  sketch toe_far on xz(-6.2) { outline = stroke(groove_line, width: 1) }
+  toe_groove_far = cut(toe_far, depth: 2)
+
+  // Dimples that the white armor clicks into
+  sketch dimple_a on xz(7) { outline = circle(r: 1.8, center: [35.5, -30]) + circle(r: 1.8, center: [39.5, -44]) }
+  dimples_near = cut(dimple_a, depth: 0.6)
+  sketch dimple_b on xz(-6.4) { outline = circle(r: 1.8, center: [35.5, -30]) + circle(r: 1.8, center: [39.5, -44]) }
+  dimples_far = cut(dimple_b, depth: 2)
+
+  sole = chamfer(edges(near: [53.6, -7, -82]), 1.2)
+
+  frame knee_axis = place(origin: [24, 0, -20], z: [0, -1, 0], x: [1, 0, 0])
+  frame armor_seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(far_half.start, at: [0, 0])
+}

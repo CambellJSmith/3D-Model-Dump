@@ -1,0 +1,12 @@
+partdown 2
+assembly "Leg" {
+  use coxa = part("coxa.part")
+  use thigh = part("thigh.part")
+  use shin = part("shin.part")
+  use thigh_armor = part("thigh_armor.part")
+  use shin_shell = assembly("shin_shell.asm")
+  joint hip = revolute(coxa.hub, thigh.hub, same_way: true, limit: -30..30 deg, at: 0 deg)
+  joint knee = revolute(thigh.knee_axis, shin.knee_axis, same_way: true, limit: -40..0 deg, at: 0 deg)
+  joint thigh_clip = fixed(thigh.hub, thigh_armor.seat, same_way: true)
+  joint shin_clip = fixed(shin.armor_seat, shin_shell.armor.seat, same_way: true)
+}

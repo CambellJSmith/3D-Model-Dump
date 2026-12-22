@@ -1,0 +1,16 @@
+partdown 2
+part "Amber lens glow" {
+  material "PETG"
+  color "#ffb13d"
+  made by print(walls: 3, infill: 100)
+  or made by print, material "PLA"
+
+  // Drops in behind the lens barrel and shows through its ring
+  sketch disc_plan on xz(70.2) { outline = circle(r: 12.8, center: [0, 24]) }
+  disc = extrude(disc_plan, 2)
+  sketch ring_plan on xz(72) { outline = circle(r: 9.6, center: [0, 24]) - circle(r: 7, center: [0, 24]) - rect(9, 8, center: [0, 33]) }
+  ring = extrude(ring_plan, 4)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(disc.start, at: [0, 0])
+}

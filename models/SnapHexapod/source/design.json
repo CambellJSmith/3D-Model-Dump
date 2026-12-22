@@ -1,0 +1,4 @@
+{"v": 1, "createdOnFiles": {"v": 1, "at": "2026-12-22T07:19:25Z"}, "title": "Snap-together hexapod robot", "units": "metric", "couldInjure": true, "suggest": [
+ {"title": "Try it", "about": "Pose the legs and watch it walk"},
+ {"title": "Build it", "about": "Print the plates and snap it together"},
+ {"title": "Simulate snap", "about": "How hard do the hip hubs click on?"}]}

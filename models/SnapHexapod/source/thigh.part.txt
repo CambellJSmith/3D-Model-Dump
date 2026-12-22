@@ -1,0 +1,53 @@
+partdown 2
+part "Thigh frame" {
+  material "PETG"
+  color "#5a5d63"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS", walls: 4), material "PA12"
+
+  param grip: length = 2.4 in 1.8..3 "Hip ring thickness (stiffer clicks)"
+  param knee_grip: length = 2 in 1.6..2.6 "Knee ring thickness"
+  param bump: length = 0.4 in 0.2..0.6 "Click bump height"
+  let knee = [24, -20]
+  let frame_line = [[3, 11], [7.5, 16], [19, 12.7], [31.6, 5], [40.2, -11], [37.4, -13.4], [30, -9], [24, -12], [13, -18], [4, -11]]
+
+  // The half beside the hip link and shin discs
+  sketch far_plan on xz(-7) {
+    outline = polygon(frame_line) - circle(r: 10.6) - circle(r: 8.8, center: knee) - ((circle(r: 19, center: knee) - circle(r: 13.8, center: knee)) & polygon([[24, -20], [60, 2], [60, -40]]))
+  }
+  far_half = extrude(far_plan, 7)
+
+  // The half that carries both split snap rings
+  sketch near_plan on xz(0) {
+    web = polygon(frame_line) - circle(r: 7.45 + grip + 0.9) - circle(r: 5.95 + knee_grip + 0.9, center: knee) - ((circle(r: 19, center: knee) - circle(r: 13.8, center: knee)) & polygon([[24, -20], [60, 2], [60, -40]]))
+    hip_neck = turn(rect(6, 10, center: [11.2, 0]), -45 deg)
+    knee_neck = move(turn(rect(6, 8, center: [9.6, 0]), 135 deg), by: knee)
+    outline = web + hip_neck + knee_neck
+  }
+  near_half = extrude(near_plan, 7)
+
+  // Hip ring: springs open over the lip, then grips the fluted pin
+  sketch hip_ring_plan on xz(0.2) {
+    bumps = turn(circle(r: 0.7, center: [7.45 - bump + 0.7, 0]), 60 deg) + turn(circle(r: 0.7, center: [7.45 - bump + 0.7, 0]), -150 deg)
+    outline = circle(r: 7.45 + grip) - circle(r: 7.45) + bumps - turn(rect(8, 2.4, center: [9, 0]), 135 deg)
+  }
+  hip_ring = extrude(hip_ring_plan, 6.8)
+
+  // Knee ring
+  sketch knee_ring_plan on xz(0.2) {
+    knee_bumps = turn(circle(r: 0.7, center: [5.95 - bump + 0.7, 0]), 245 deg) + turn(circle(r: 0.7, center: [5.95 - bump + 0.7, 0]), 25 deg)
+    ring_flat = circle(r: 5.95 + knee_grip) - circle(r: 5.95) + knee_bumps - turn(rect(8, 2.2, center: [7.5, 0]), -45 deg)
+    outline = move(ring_flat, by: knee)
+  }
+  knee_ring = extrude(knee_ring_plan, 6.8)
+
+  // Dimples that the white armor clicks into
+  sketch dimple_a on xz(7) { outline = circle(r: 1.8, center: [25, -3]) + circle(r: 1.8, center: [15, 8]) }
+  dimples_near = cut(dimple_a, depth: 0.6)
+  sketch dimple_b on far_half.start { outline = circle(r: 1.8, center: [-25, -3]) + circle(r: 1.8, center: [-15, 8]) }
+  dimples_far = cut(dimple_b, depth: 0.6)
+
+  frame hub = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame knee_axis = place(origin: [24, 0, -20], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(near_half.end, at: [0, 0])
+}

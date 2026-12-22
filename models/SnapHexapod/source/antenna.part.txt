@@ -1,0 +1,19 @@
+partdown 2
+part "Antenna" {
+  material "PETG"
+  color "#5a5d63"
+  made by print(walls: 4, infill: 100)
+  or made by print, material "PLA"
+
+  // Flat clip and mast in one outline, printed lying down
+  sketch profile on yz(17.5) {
+    foot = polygon([[59.2, 66], [59.2, 46.5], [58.3, 45.8], [58.3, 45], [59.8, 42.6], [61, 42.6], [61, 58], [65, 58], [65, 42.6], [66.2, 42.6], [67.7, 45], [67.7, 45.8], [66.8, 46.5], [66.8, 66]])
+    collar = polygon([[57, 67.7], [69, 62.8], [70, 74], [61, 74]])
+    mast = polygon([[61.5, 71], [70, 71], [97.6, 107.5], [97.2, 110], [94.9, 111.6], [92.4, 111.2]])
+    outline = foot + collar + mast
+  }
+  body = extrude(profile, 5)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.end, at: [0, 0])
+}

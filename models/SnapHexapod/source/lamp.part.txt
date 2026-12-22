@@ -1,0 +1,17 @@
+partdown 2
+part "Amber lamp" {
+  material "PETG"
+  color "#ffd27a"
+  made by print(walls: 3, infill: 100)
+  or made by print, material "PLA"
+
+  // Drawn as one flat clip outline, so the prongs flex along the layers
+  sketch clip_plan on xy(20.4) {
+    face = polygon([[-2.5, -68.2], [2.5, -68.2], [2.5, -65.5], [-2.5, -65.5]])
+    prong = polygon([[2.5, -66], [2.5, -58.7], [2.95, -58.2], [2.95, -57.6], [2, -56.5], [1.2, -56.5], [1.2, -66]])
+    outline = face + prong + mirror(prong, across: y)
+  }
+  clip = extrude(clip_plan, 18)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(clip.bottom, at: [0, 0])
+}

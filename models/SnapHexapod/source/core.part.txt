@@ -1,0 +1,79 @@
+partdown 2
+part "Dark body core" {
+  material "PLA"
+  color "#5a5d63"
+  made by print(walls: 3, infill: 12)
+  or made by print, material "PETG"
+
+  // Body cross-sections, front to back: center, bevel, shoulder and lower edge
+  let hull = formula(cw, cz, mw, mz, sw, sz, lw, lz, is: polygon([[-lw, lz], [lw, lz], [sw, sz], [mw, mz], [cw, cz], [-cw, cz], [-mw, mz], [-sw, sz]]))
+  sketch core_s0 on xz(74) { outline = offset(hull(17, 50, 31, 49, 42, 38, 41, -10), -3.5) }
+  sketch core_s1 on xz(22) { outline = offset(hull(18, 67, 31, 60.5, 45.5, 42, 42, -10), -3.5) }
+  sketch core_s2 on xz(-14) { outline = offset(hull(19, 72.5, 31, 65.5, 46, 45, 42.5, -10), -3.5) }
+  sketch core_s3 on xz(-44) { outline = offset(hull(19, 72.5, 31, 65, 45, 45, 42, -10), -3.5) }
+  sketch core_s4 on xz(-80) { outline = offset(hull(15, 58, 27, 53, 41.5, 40, 39.5, -10), -3.5) }
+  core_nose = loft([core_s0, core_s1])
+  core_brow = loft([core_s1, core_s2])
+  core_roof = loft([core_s2, core_s3])
+  core_tail = loft([core_s3, core_s4])
+
+  // Flat base, straight sides and square ends
+  floor_cut = cut(below: xy(18.5))
+  sketch sides_plan on xy { outline = polygon([[-36, -56], [36, -56], [38, -52], [38, 50], [35.8, 77], [-35.8, 77], [-38, 50], [-38, -52]]) }
+  sides = cut(sides_plan, outside: true)
+
+  // Tent-shaped hollow that prints without supports
+  sketch tent_plan on xz(48) { outline = polygon([[-22, 0], [22, 0], [22, 26], [4, 44], [-4, 44], [-22, 26]]) }
+  tent = cut(tent_plan, depth: 96)
+
+  // Pointed room above the rear post
+  sketch rear_low on xy(28) { outline = circle(r: 8.2, center: [0, 60.5]) }
+  rear_room = cut(rear_low, depth: 9.5)
+  sketch rear_high on xy(34.5) { outline = circle(r: 1.5, center: [0, 60.5]) }
+  rear_point = cut(loft: [rear_low, rear_high])
+
+  // Split rings that click over the tray's three posts
+  sketch web_plan on xy(18.5) {
+    webs = rect(60, 9, center: [0, -47]) + rect(60, 9, center: [0, 4]) + rect(60, 9, center: [0, 50])
+    outline = webs - circle(r: 8.2, center: [0, -36.5]) - circle(r: 8.2, center: [0, 14.5]) - circle(r: 8.2, center: [0, 60.5])
+  }
+  webs = extrude(web_plan, 6)
+  let split_ring = formula(yc, is: move(circle(r: 7.4) - circle(r: 5.1) + rect(7, 3, center: [0, -7.2]) - circle(r: 5.1) - rect(2.4, 8, center: [0, 8]), by: [0, yc]))
+  sketch ring_plan on xy(18.5) { outline = split_ring(-36.5) + split_ring(14.5) + split_ring(60.5) }
+  rings = extrude(ring_plan, 6)
+
+  // Sockets for the legs' top pegs
+  sketch socket_plan on xy(24.1) { outline = repeat(circle(r: 4.2), at: [[29.5, -46], [29.5, 16], [29.5, 62], [-29.5, -46], [-29.5, 16], [-29.5, 62]]) }
+  sockets = cut(socket_plan, depth: 5.6)
+
+  // Pockets for the shell's snap nubs
+  sketch pocket_front on xy(35.4) { outline = rect(4, 5, center: [38.9, -51.5]) + rect(4, 5, center: [-38.9, -51.5]) + rect(4, 5, center: [38.9, 36]) + rect(4, 5, center: [-38.9, 36]) }
+  pockets = cut(pocket_front, depth: 5.8)
+  sketch pocket_mid on xy(26.4) { outline = rect(4, 5, center: [38.9, -8]) + rect(4, 5, center: [-38.9, -8]) }
+  pockets_mid = cut(pocket_mid, depth: 5.8)
+
+  // Louvers behind the side window and roof vents
+  sketch louver_plan on yz { outline = polygon([[14, 44], [18, 44], [24, 58], [20, 58]]) + polygon([[25, 44], [29, 44], [35, 58], [31, 58]]) + polygon([[36, 44], [40, 44], [46, 58], [42, 58]]) + polygon([[-24, 30], [-20, 30], [-14, 38], [-18, 38]]) + polygon([[-13, 32], [-9, 32], [-3, 40], [-7, 40]]) }
+  louvers_right = cut(louver_plan, from: -60, depth: 26)
+  louvers_left = mirror(louvers_right, across: yz)
+  sketch grille_plan on xy(90) { slat = rect(12.4, 2.6, center: [19.1, 10])
+    outline = repeat(slat + mirror(slat, across: y), at: [[0, -17], [0, -11], [0, -5], [0, 1], [0, 7], [0, 13], [0, 19]]) }
+  grille = cut(grille_plan, depth: 27)
+
+  // Room for the stripe's rear tongue
+  sketch tongue_plan on xy(90) { outline = rect(21, 17, center: [0, 41]) }
+  tongue_room = cut(tongue_plan, depth: 24)
+
+  // Socket for the antenna, with a ledge its barbs catch under
+  sketch antenna_plan on xy(90) { outline = rect(5.4, 8.4, center: [20, 63]) }
+  antenna_hole = cut(antenna_plan, depth: 49)
+  sketch ledge_plan on xy(46) { outline = rect(5.4, 10.6, center: [20, 63]) }
+  ledge = cut(ledge_plan, depth: 5)
+
+  // Dovetail rail that the camera head slides down onto
+  sketch rail_plan on xy(18.5) { outline = polygon([[-6, -55], [6, -55], [6, -56], [9, -60], [-9, -60], [-6, -56]]) }
+  rail = extrude(rail_plan, 20)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(floor_cut.floor, at: [0, 0])
+}

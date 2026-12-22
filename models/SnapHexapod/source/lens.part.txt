@@ -1,0 +1,28 @@
+partdown 2
+part "Lens barrel" {
+  material "PLA"
+  color "#5a5d63"
+  made by print(walls: 3, infill: 30)
+  or made by print, material "PETG"
+
+  // Outer ring, slit below so that it can squeeze into the head
+  sketch ring_plan on xz(72.4) { outline = circle(r: 12.9, center: [0, 24]) - circle(r: 10.2, center: [0, 24]) - rect(2.4, 8, center: [0, 12]) }
+  ring = extrude(ring_plan, 8.6)
+  front_bevel = chamfer(edges(ring.end), 0.8)
+
+  // Center lens on one web at the top
+  sketch lens_plan on xz(72.4) { outline = circle(r: 6.4, center: [0, 24]) + rect(7, 6, center: [0, 32.4]) }
+  lens = extrude(lens_plan, 6)
+  sketch pupil_plan on xz(78.4) { outline = circle(r: 6.4, center: [0, 24]) - circle(r: 4.4, center: [0, 24]) }
+  pupil_rim = extrude(pupil_plan, 1.4)
+  sketch glint_plan on xz(78.4) { outline = circle(r: 3, center: [0, 24]) }
+  glint = extrude(glint_plan, 0.8)
+
+  // Bead that clicks into the head's groove
+  sketch b0 on xz(75.2) { outline = circle(r: 12.7, center: [0, 24]) - circle(r: 11, center: [0, 24]) - rect(2.4, 8, center: [0, 12]) }
+  sketch bead_mid on xz(75.2) { outline = circle(r: 13.3, center: [0, 24]) - circle(r: 11, center: [0, 24]) - rect(2.4, 8, center: [0, 12]) }
+  bead = extrude(bead_mid, 0.8, down: true, draft: 20 deg)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.start, at: [0, 0])
+}

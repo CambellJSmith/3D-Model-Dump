@@ -1,0 +1,87 @@
+partdown 2
+part "White body shell" {
+  material "PLA"
+  color "#f1f1ee"
+  made by print(walls: 3, infill: 20, supports: false)
+  or made by print, material "PETG"
+
+  // Body cross-sections, front to back: center, bevel, shoulder and lower edge
+  let hull = formula(cw, cz, mw, mz, sw, sz, lw, lz, is: polygon([[-lw, lz], [lw, lz], [sw, sz], [mw, mz], [cw, cz], [-cw, cz], [-mw, mz], [-sw, sz]]))
+  sketch skin_s0 on xz(74) { outline = hull(17, 50, 31, 49, 42, 38, 41, 4) }
+  sketch skin_s1 on xz(22) { outline = hull(18, 67, 31, 60.5, 45.5, 42, 42, 4) }
+  sketch skin_s2 on xz(-14) { outline = hull(19, 72.5, 31, 65.5, 46, 45, 42.5, 4) }
+  sketch skin_s3 on xz(-44) { outline = hull(19, 72.5, 31, 65, 45, 45, 42, 4) }
+  sketch skin_s4 on xz(-80) { outline = hull(15, 58, 27, 53, 41.5, 40, 39.5, 4) }
+  skin_nose = loft([skin_s0, skin_s1])
+  skin_brow = loft([skin_s1, skin_s2])
+  skin_roof = loft([skin_s2, skin_s3])
+  skin_tail = loft([skin_s3, skin_s4])
+
+  // Hollow: 3 mm walls, open underneath and at both ends
+  sketch hollow_s0 on xz(74) { outline = offset(hull(17, 50, 31, 49, 42, 38, 41, -10), -3) }
+  sketch hollow_s1 on xz(22) { outline = offset(hull(18, 67, 31, 60.5, 45.5, 42, 42, -10), -3) }
+  sketch hollow_s2 on xz(-14) { outline = offset(hull(19, 72.5, 31, 65.5, 46, 45, 42.5, -10), -3) }
+  sketch hollow_s3 on xz(-44) { outline = offset(hull(19, 72.5, 31, 65, 45, 45, 42, -10), -3) }
+  sketch hollow_s4 on xz(-80) { outline = offset(hull(15, 58, 27, 53, 41.5, 40, 39.5, -10), -3) }
+  hollow_nose = cut(loft: [hollow_s0, hollow_s1])
+  hollow_brow = cut(loft: [hollow_s1, hollow_s2])
+  hollow_roof = cut(loft: [hollow_s2, hollow_s3])
+  hollow_tail = cut(loft: [hollow_s3, hollow_s4])
+
+  // Thicker cheeks beside the head, so that they end in blocks and not blades
+  sketch cheek_plan on xy(5) {
+    right_cheek = polygon([[40.6, -52.8], [36.1, -57.3], [36.1, -74], [40.6, -74]])
+    outline = right_cheek + mirror(right_cheek, across: y)
+  }
+  cheeks = extrude(cheek_plan, 33)
+
+  // The slash and side window that show the dark core
+  sketch slash_plan on yz { outline = polygon([[-80, -20], [-80, 8.7], [-67.7, 8.7], [-60, 22], [-50, 25], [-30, 33], [-8, 39], [10, 54], [42, 59], [54, 49], [46, 45], [18, 42], [6, 34], [-16, 31], [-28, 16], [-21, 3], [-11, 3], [1, 21.5], [27, 21.5], [31, 12], [42, 14], [50, 25], [58, 27], [90, 27], [90, -20]]) }
+  slash = cut(slash_plan)
+
+  // Roof vents either side of the stripe
+  sketch vent_plan on xy(90) {
+    right_vent = polygon([[13.2, -10], [15, -10], [25, 0], [25, 32.4], [23.4, 34], [13.2, 34]])
+    outline = right_vent + mirror(right_vent, across: y)
+  }
+  vents = cut(vent_plan, depth: 45)
+
+  // Cheeks step back behind the center of the hood
+  sketch brow_plan on xy(90) {
+    right_brow = polygon([[17, -80], [17, -74], [21, -70], [60, -70], [60, -80]])
+    outline = right_brow + mirror(right_brow, across: y)
+  }
+  brow = cut(brow_plan)
+
+  // Groove for the orange stripe, 1.6 deep
+  sketch groove_plan on yz(10) { outline = polygon([[-76, 40], [-72.4, 40], [-72.4, 48.93], [-22, 65.4], [14, 70.9], [41, 70.9], [41, 80], [-76, 80]]) }
+  groove = cut(groove_plan, depth: 20)
+
+  // Slit that the stripe's rear tongue hooks under
+  sketch slit_plan on xy(90) { outline = rect(20, 10, center: [0, 36]) }
+  slit = cut(slit_plan, depth: 40)
+
+  // Hole that the antenna plugs in through
+  sketch antenna_plan on xy(90) { outline = rect(6.6, 11, center: [20, 63]) }
+  antenna_hole = cut(antenna_plan, depth: 45)
+
+  // Panel lines
+  sketch seam_front on xz(22.4) { outline = hull(20, 70, 34, 63.5, 48.5, 45, 46, 14) - offset(hull(18, 66.8, 31, 60.4, 45.5, 42, 42, -5), -0.7) }
+  seam_a = cut(seam_front, depth: 0.8)
+  sketch seam_rear on xz(-43.6) { outline = hull(22, 75.5, 34, 68, 48, 48, 45, 0) - offset(hull(19, 72.5, 31, 65, 45, 45, 42, -5), -0.7) }
+  seam_b = cut(seam_rear, depth: 0.8)
+
+  // Snap nubs that click into the core's pockets
+  sketch nub_front on xy(30) { nub_f = polygon([[42.2, -45.9], [38.4, -49.5], [37.4, -50.1], [37.4, -52.9], [38.4, -53.5], [41.8, -53.5]])
+    outline = nub_f + mirror(nub_f, across: y) }
+  nubs_front = extrude(nub_front, 5)
+  sketch nub_mid on xy(21) { nub_m = polygon([[43, -1.4], [38.4, -6], [37.4, -6.6], [37.4, -9.4], [38.4, -10], [42.6, -10]])
+    outline = nub_m + mirror(nub_m, across: y) }
+  nubs_mid = extrude(nub_mid, 5)
+  sketch nub_rear on xy(30) { nub_r = polygon([[43.2, 42.8], [38.4, 38], [37.4, 37.4], [37.4, 34.6], [38.4, 34], [42.8, 34]])
+    outline = nub_r + mirror(nub_r, across: y) }
+  nubs_rear = extrude(nub_rear, 5)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(skin_tail.end, at: [0, 0])
+}

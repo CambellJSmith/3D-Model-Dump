@@ -1,0 +1,74 @@
+partdown 2
+part "Leg tray" {
+  material "PETG"
+  color "#5a5d63"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS", walls: 4), material "PA12"
+
+  param post_r: length = 5 in 4..6 "Snap post radius"
+  param lip: length = 0.45 in 0.2..0.7 "Snap lip"
+  param pinch: length = 0.12 in 0..0.25 "Squeeze on each leg peg"
+
+  let hips = [[29.5, -46], [29.5, 16], [29.5, 62], [-29.5, -46], [-29.5, 16], [-29.5, 62]]
+
+  // Floor
+  sketch floor_plan on xy { outline = polygon([[-33.5, -56], [33.5, -56], [36, -54], [36, 70], [29, 77], [-29, 77], [-36, 70], [-36, -54]]) }
+  plate = extrude(floor_plan, 4)
+  keel = chamfer(edges(plate.bottom, plate.sides), 1.2)
+
+  // Walls between the legs carry the core
+  sketch wall_plan on xy(3) {
+    right_walls = polygon([[33, -31], [36, -31], [36, 1], [33, 1]]) + polygon([[33, 31], [36, 31], [36, 47], [33, 47]])
+    ends = polygon([[-20, -56], [20, -56], [20, -53], [-20, -53]]) + polygon([[-20, 74], [20, 74], [20, 77], [-20, 77]])
+    outline = right_walls + mirror(right_walls, across: y) + ends
+  }
+  walls = extrude(wall_plan, 15.4)
+
+  // Round holes for the legs' lower pegs, with two flexing sides that hold a pose
+  sketch peg_plan on xy(4) {
+    flat = rect(9, 8 - 2 * pinch, center: [0, 0])
+    outline = repeat(circle(r: 4.2) & flat, at: hips)
+  }
+  peg_holes = cut(peg_plan)
+  sketch relief_plan on xy(4) {
+    relief = rect(17, 1, center: [-4.5, 5.9]) + rect(17, 1, center: [-4.5, -5.9])
+    right_side = move(relief, by: [29.5, -46]) + move(relief, by: [29.5, 16]) + move(relief, by: [29.5, 62])
+    outline = right_side + mirror(right_side, across: y)
+  }
+  reliefs = cut(relief_plan)
+
+  // Three posts that the core's split rings click over
+  let posts = [[0, -36.5], [0, 14.5], [0, 60.5]]
+  sketch post_a on xy(3) { outline = repeat(circle(r: post_r), at: posts) }
+  post = extrude(post_a, 21.8)
+  sketch l0a on xy(24.8) { outline = circle(r: post_r, center: [0, -36.5]) }
+  sketch l0b on xy(25.25) { outline = circle(r: post_r + lip, center: [0, -36.5]) }
+  sketch l0c on xy(25.65) { outline = circle(r: post_r + lip, center: [0, -36.5]) }
+  sketch l0d on xy(27) { outline = circle(r: post_r - 1, center: [0, -36.5]) }
+  lip_0 = loft([l0a, l0b])
+  band_0 = extrude(l0b, 0.4)
+  lead_0 = loft([l0c, l0d])
+  sketch l1a on xy(24.8) { outline = circle(r: post_r, center: [0, 14.5]) }
+  sketch l1b on xy(25.25) { outline = circle(r: post_r + lip, center: [0, 14.5]) }
+  sketch l1c on xy(25.65) { outline = circle(r: post_r + lip, center: [0, 14.5]) }
+  sketch l1d on xy(27) { outline = circle(r: post_r - 1, center: [0, 14.5]) }
+  lip_1 = loft([l1a, l1b])
+  band_1 = extrude(l1b, 0.4)
+  lead_1 = loft([l1c, l1d])
+  sketch l2a on xy(24.8) { outline = circle(r: post_r, center: [0, 60.5]) }
+  sketch l2b on xy(25.25) { outline = circle(r: post_r + lip, center: [0, 60.5]) }
+  sketch l2c on xy(25.65) { outline = circle(r: post_r + lip, center: [0, 60.5]) }
+  sketch l2d on xy(27) { outline = circle(r: post_r - 1, center: [0, 60.5]) }
+  lip_2 = loft([l2a, l2b])
+  band_2 = extrude(l2b, 0.4)
+  lead_2 = loft([l2c, l2d])
+
+  frame yaw_right_front = place(origin: [29.5, -46, 11.25], z: [0, 0, 1], x: [1, 0, 0])
+  frame yaw_right_mid = place(origin: [29.5, 16, 11.25], z: [0, 0, 1], x: [1, 0, 0])
+  frame yaw_right_rear = place(origin: [29.5, 62, 11.25], z: [0, 0, 1], x: [1, 0, 0])
+  frame yaw_left_front = place(origin: [-29.5, -46, 11.25], z: [0, 0, 1], x: [-1, 0, 0])
+  frame yaw_left_mid = place(origin: [-29.5, 16, 11.25], z: [0, 0, 1], x: [-1, 0, 0])
+  frame yaw_left_rear = place(origin: [-29.5, 62, 11.25], z: [0, 0, 1], x: [-1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}
