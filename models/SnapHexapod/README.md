@@ -13,27 +13,36 @@ A six-legged camera robot that snaps together, with poseable legs. Designed for 
 
 ## Files
 
-- `hexapod-snapmaker-u1-plate-*.3mf`: ready-arranged print plates for the U1's 270 mm bed
+- `hexapod-snapmaker-u1-all-pla.3mf`: OrcaSlicer project with every PLA part on one plate for the U1's 270 mm bed, with supports and brims set up
 - `stl/`: one STL of each part, with the number to print in its name
 - `hexapod-assembled.step`: the whole robot, assembled, for CAD programs
 - `source/`: the editable 3D Builds (Partdown) design, with its assembly steps in `build_it.tab.txt`
 
-| Plate | Filament | Parts |
-|---|---|---|
-| 1 | White and orange PLA | Shell, 6 thigh armors, 6 two-color shin armors |
-| 2 | Dark gray PETG | Leg tray, antenna, 6 thigh frames, 6 shins, 3 hip links |
-| 3 | Dark gray PETG | 3 hip links |
-| 4 | Dark gray PLA | Body core, camera head, lens barrel |
-| 5 | Amber PETG | Lens glow |
-| 6 | Amber PETG | 2 lamps |
-| 7 | Orange PLA | Stripe |
+### PLA parts (in the 3MF)
 
-About 267 g of PLA and 233 g of PETG in total.
+| Slot | Filament | Parts |
+|---|---|---|
+| 1 | White PLA | Shell, 6 thigh armors, 6 shin armors, all supports |
+| 2 | Orange PLA | Stripe, orange marks on the shin armors |
+| 3 | Dark gray PLA | Body core, camera head, lens barrel |
+
+OrcaSlicer estimates about 12 hours and 327 g of PLA at 0.2 mm layers, including supports and the prime tower.
+
+### PETG parts (print from `stl/`)
+
+| Filament | Parts | Walls | Infill |
+|---|---|---|---|
+| Dark gray PETG | 6 thigh frames, 6 shins, 6 hip links | 4 | 40% |
+| Dark gray PETG | Leg tray | 4 | 30% |
+| Dark gray PETG | Antenna | 4 | 100% |
+| Amber PETG | Lens glow, 2 lamps | 3 | 100% |
+
+About 233 g of PETG in total.
 
 ## Printing
 
-- The parts are designed to print without supports.
-- Add a brim to the shell and the shin armors, which stand on small footprints.
+- The 3MF has tree supports on the shell, shin armors and thigh armors, which are tall and stand on small footprints. They also have brims. The other parts are designed to print without supports.
+- If you print the shell or armor from the STLs instead, add a brim and tree supports in the slicer.
 - The two shin armor STLs share one origin. Load them together as a single object with two colors, and stand it upright. Every other STL is already turned the way it prints.
 
 ### Test leg
@@ -45,7 +54,7 @@ Print one hip link, thigh frame, shin, thigh armor and shin armor.
 
 ## Assembly
 
-1. Trim strings and brims, above all inside the split rings and on the pins.
+1. Remove the supports, then trim strings and brims, above all inside the split rings and on the pins.
 2. Snap the thigh frame's larger ring onto the hip link's pin. Line up the ring's two inner bumps with the notches in the pin's lip.
 3. Turn the leg over and snap the shin's pin through the smaller ring, lining up the bumps and notches again.
 4. Clip on the thigh armor, then the shin armor with the orange mark toward the foot. Build all six legs this way.
